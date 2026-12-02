@@ -13,6 +13,8 @@ html.pc #talk,html.pc #goal,html.pc #modal .card{zoom:var(--z,1)}
 html.pc #talk{width:min(900px,calc(100% - 24px));min-height:150px}
 html.pc #talk.asking #face{display:none}
 html.pc #line{font-size:19px}
+html.pc #goal{font-size:18px}
+html.pc #goal.mini{font-size:17px;max-width:min(calc(100% - 120px),560px)}
 html.pc #choices.on{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
 html.pc #choices .okpick{grid-column:1/-1;justify-self:center;min-width:240px}
 html.pc #modal .card:has(.pick){max-width:min(860px,calc(100% - 8px))}

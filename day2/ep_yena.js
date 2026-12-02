@@ -1500,7 +1500,7 @@ const YN_HAVE=new Set(['yena_05d','yena_05e','yena_06','yena_06a','yena_06b','ye
 window.EP_WORDS_YN={
  drum:{ko:'북',en:'drum',id:'gendang',vi:'cái trống',zh:'鼓',ja:'たいこ',ru:'барабан'},
  ear:{ko:'귀',en:'ear',id:'telinga',vi:'cái tai',zh:'耳朵',ja:'みみ',ru:'ухо'},
- water_bottle:{ko:'물병',en:'water bottle',id:'botol minum',vi:'bình nước',zh:'水壶',ja:'すいとう',ru:'бутылка'}};
+ water_bottle:{ko:'물통',en:'water bottle',id:'botol minum',vi:'bình nước',zh:'水壶',ja:'すいとう',ru:'бутылка'}};
 
 // pictures not drawn yet are skipped (YN_HAVE = the scenes/yena_*.jpg that exist; filled by build_yn.sh)
 {const walk=st=>(st||[]).filter(x=>!(x&&x.pic&&!YN_HAVE.has(x.pic))).map(x=>x&&x.lines?Object.assign(x,{lines:walk(x.lines)}):x);
