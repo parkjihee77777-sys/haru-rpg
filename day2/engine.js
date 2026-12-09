@@ -94,13 +94,13 @@ function cardFind(k,goalText,done,others){busy=true;const pool=Object.keys(D2WOR
 const TODAY=new Set();
 // Pangpang from Day 2 on: no "first day at school?" lines
 // (11/08 owner) Pangpang says a different cute line every day, morning and evening (Day 1 keeps PANG)
-const PANG_DAY={home_am:{"2": "꼬리가 저절로 흔들려. 오늘도 같이 힘내자!", "3": "어제 배운 말, 아직 기억나? 나는 냄새로 기억해.", "4": "오늘은 하늘이 맑아. 산책 가고 싶다…", "5": "네 신발 끈, 내가 지켜봤어. 꽉 묶였어!", "6": "친구한테 먼저 웃어 줘. 나처럼 꼬리는 없어도 돼.", "7": "벌써 일주일이야! 너 정말 대단해.", "8": "오늘 점심 뭐 나와? 저녁에 꼭 알려 줘.", "9": "비 오는 날엔 내 털이 부풀어. 너는 우산 챙겨!", "10": "귀를 쫑긋 세우면 모르는 말도 잘 들려.", "11": "내 머리 위 파란 책, 오늘은 네가 읽어 줄래?", "12": "나는 기다리는 거 제일 잘해. 다녀와!", "13": "어젯밤 꿈에서 너랑 공놀이 했어. 내가 이겼어.", "14": "너 요즘 목소리가 더 커졌어. 나 다 들었어.", "15": "코가 간질간질… 에취! 너는 감기 조심해.", "16": "오늘 반장 선거지? 나는 무조건 너 뽑을 거야!"},home_pm:{"2": "왔다! 오늘은 누구랑 이야기했어?", "3": "문 열리는 소리에 벌떡 일어났어.", "4": "오늘 하루도 수고했어. 내 배 만져도 돼.", "5": "너 오면 주려고 공 숨겨 놨어. 어디 있게?", "6": "오늘 찾은 말, 나한테 하나만 알려 줘.", "7": "일주일 동안 매일 와 줘서 고마워.", "8": "웃는 얼굴이네. 좋은 일 있었지?", "9": "비 맞았어? 이리 와, 내가 꼭 붙어 있을게.", "10": "낮잠 자다가 네 꿈 꿨어.", "11": "오늘은 누가 제일 웃겼어?", "12": "기다리면서 창밖만 봤어. 이제 됐다!", "13": "너한테서 학교 냄새, 친구 냄새가 나.", "14": "오늘 힘들었지? 내 옆에 앉아.", "15": "내일이 반장 선거지? 오늘은 푹 자자.", "16": "반장 선거 어땠어? 나한테는 네가 늘 1등이야."}};
+const PANG_DAY={home_am:{"2": "꼬리가 저절로 흔들려. 오늘도 같이 힘내자!", "3": "어제 배운 말, 아직 기억나? 나는 냄새로 기억해.", "4": "오늘은 하늘이 맑아. 산책 가고 싶다…", "5": "네 신발 끈, 내가 지켜봤어. 꽉 묶였어!", "6": "친구한테 먼저 웃어 줘. 나처럼 꼬리는 없어도 돼.", "7": "벌써 일주일이야! 너 정말 대단해.", "8": "오늘 점심 뭐 나와? 저녁에 꼭 알려 줘.", "9": "비 오는 날엔 내 털이 부풀어. 너는 우산 챙겨!", "10": "귀를 쫑긋 세우면 모르는 말도 잘 들려.", "11": "내 머리 위 파란 책, 오늘은 네가 읽어 줄래?", "12": "나는 기다리는 거 제일 잘해. 다녀와!", "13": "어젯밤 꿈에서 너랑 공놀이 했어. 내가 이겼어.", "14": "너 요즘 목소리가 더 커졌어. 나 다 들었어.", "15": "코가 간질간질… 에취! 너는 감기 조심해.", "16": "내일이 반장 선거야! 나는 무조건 너 뽑을 거야!"},home_pm:{"2": "왔다! 오늘은 누구랑 이야기했어?", "3": "문 열리는 소리에 벌떡 일어났어.", "4": "오늘 하루도 수고했어. 내 배 만져도 돼.", "5": "너 오면 주려고 공 숨겨 놨어. 어디 있게?", "6": "오늘 찾은 말, 나한테 하나만 알려 줘.", "7": "일주일 동안 매일 와 줘서 고마워.", "8": "웃는 얼굴이네. 좋은 일 있었지?", "9": "비 맞았어? 이리 와, 내가 꼭 붙어 있을게.", "10": "낮잠 자다가 네 꿈 꿨어.", "11": "오늘은 누가 제일 웃겼어?", "12": "기다리면서 창밖만 봤어. 이제 됐다!", "13": "너한테서 학교 냄새, 친구 냄새가 나.", "14": "오늘 힘들었지? 내 옆에 앉아.", "15": "반장 선거가 얼마 안 남았네. 오늘은 푹 자자.", "16": "내일이 반장 선거지? 오늘은 푹 자자.", "17": "반장 선거 어땠어? 나한테는 네가 늘 1등이야."}};
 const PANG2_AM=['오늘도 학교 잘 다녀와!','어제보다 더 씩씩해 보여!','친구 이름 하나 더 알아 와. 약속!','모르는 말이 나와도 괜찮아. 하나씩 배우면 돼.','머리 쓰다듬어 주면 하루 종일 힘이 나.','간식 냄새 난다… 아, 아니야. 기분 탓이야.'];
-const PANG2={get home_am(){const l=PANG_DAY.home_am[DAY];return l?[l]:PANG2_AM},get home_pm(){const l=PANG_DAY.home_pm[DAY];return l?[l]:null}};
+const PANG2={get home_am(){const l=PANG_DAY.home_am[DAY];return l?[l]:PANG2_AM},get home_pm(){const l=PANG_DAY.home_pm[typeof FLAGS!=='undefined'&&FLAGS&&FLAGS.EDAY?17:DAY];return l?[l]:null}};
 // ---- morning (per day) ----
 const MORNING={
  2:{k:'handkerchief',open:[['nar','','둘째 날 아침.'],['mom','smile','잘 잤어? 오늘은 바람이 차네.'],['mom','smile','{@handkerchief} 하나 챙겨 가.']],
-  after:[['mom','laugh','그래, 그 {@handkerchief}! 주머니에 쏙.'],['me','smile','…응. 다녀올게.'],['mom','smile','오늘은 친구 누구랑 이야기했는지 저녁에 들려줘.']]},
+  after:[['mom','laugh','그래, 그 {@handkerchief}! 주머니에 쏙.'],['me','smile','…응. 다녀올게.'],['mom','smile','오늘은 어떤 친구랑 이야기했는지 저녁에 들려줘.']]},
  3:{k:'apron',open:[['nar','','셋째 날 아침.'],['mom','surprised','어머, 벌써 시간이…! 내 {@apron} 어디 뒀더라?'],['mom','smile','{@apron} 좀 찾아 줄래?']],
   after:[['mom','laugh','고마워! {@apron} 없으면 요리를 못 하거든.'],['me','smile','…응. 다녀올게.'],['mom','smile','오늘도 저녁에 이야기 들려줘.']]}};
 function startDay(n){const m=document.getElementById('modal');m.classList.remove('on');setDay(n);PICKS=[];D2CHOICE={};TALKED.clear();TODAY.clear();dinnerDone=false;CHOICE=null;for(const k in pangSaid)delete pangSaid[k];
@@ -132,7 +132,7 @@ function lessons(part){setGoal('');busy=true;fade(()=>{if(MAP!=='class')load('cl
 // ---- evening ----
 function d2Home(){stage='home_pm';dinnerDone=false;load('home_pm');bgm('evening');say([['nar','','저녁. 부엌에서 맛있는 냄새가 난다.']],()=>find('mom',dinner2,'「{x}」에게 다녀왔다고 말하기'))}
 // spaced review at dinner: a word learned two days ago comes back (Mom asks to see it, you find it in the kitchen)
-const REVIEW={3:{k:'notebook',ask:[['mom','smile','참, 첫날 산 그 {w}, 요즘도 써?'],['mom','laugh','엄마한테 보여 줄래?']],goal:'「{x}」 보여 주기',after:[['mom','laugh','어머, 글씨 예쁘다! 매일 쓰고 있었구나.']]}};
+const REVIEW={3:{k:'notebook',ask:[['mom','smile','참, 첫날 챙겨 간 그 {w}, 요즘도 써?'],['mom','laugh','엄마한테 보여 줄래?']],goal:'「{x}」 보여 주기',after:[['mom','laugh','어머, 글씨 예쁘다! 매일 쓰고 있었구나.']]}};
 function dinner2(){let ls=[['mom','laugh','왔구나! 손 씻고 와. 밥 먹자.'],['mom','smile','오늘은 누구랑 이야기했어?']];
  PICKS.forEach((id,n)=>{const d=DD()[id];if(n===1)ls.push(['me','smile','그리고…']);ls=ls.concat(d.tell||[]).concat((d.mom&&d.mom[D2CHOICE[id]])||[])});
  const D=()=>'dinner'+(HERO==='hero_m'?'_m':'');

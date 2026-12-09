@@ -1,7 +1,8 @@
 // ---------- the ending (owner 11/06: 결말_반장선거_초안_1106.md 3판) ----------
-// Day 16: morning and two friends as usual → after the afternoon lessons the 종례 election (speech, one choice that only changes an evening line)
+// (12/09 owner) Day 16 is an ordinary day (two friends, after-school stories too, the usual evening). The election is on the day after:
+// 「다음 날. 반장 선거 날이다.」 → school → the lessons → the 종례 election (speech, one choice that only changes an evening line)
 // → the vote (Minho 4+ meetings: his 「접힌 종이」) → the count on the blackboard (all three numbers) → run-off when two tie → result
-// → one of 7 ending scenes → home → the evening (Dad's day) → word review → the ending card. There is no Day 17.
+// → one of 7 ending scenes → home → the evening (Dad's day) → word review → the ending card. That day has no number: DAY stays 16 (FLAGS.EDAY marks it), a save made in it has day 17.
 // Votes come from the 30 meetings (MEET, HEART), never from the speech choice; nobody's vote is ever shown.
 const ED_CAND=['jiho','sua'],ED_KIDS=['minho','haram','junho','haeun','haneul','yena','youngmin','jihoon','seah','siwoo','yuna','hangyeol','hyeeun'];
 const ED_SIDE={};ED_KIDS.forEach((id,i)=>ED_SIDE[id]=i%2?'jiho':'sua');// a fixed side per kid (list order, turn by turn): not their character, never shown
@@ -50,6 +51,13 @@ function edBoard(rows,done){const m=document.getElementById('modal'),c=document.
  c.className='card';c.innerHTML=`<div id="edBoard" class="edboard">${rows.map(([n,v])=>`<div class="edrow"><b>${n}</b><span class="tl">${edTally(v)}</span><i>${v}</i></div>`).join('')}</div><button class="big" id="edgo">▶</button>`;
  m.classList.add('on');const born=performance.now();document.getElementById('edgo').onclick=()=>{if(performance.now()-born<400)return;m.classList.remove('on');busy=false;done()}}
 const edRow=id=>[id==='me'?edName('me'):tr(id==='sua'?'양수아':'백지호'),ED.n[id]];
+// ---- the day after Day 16 (edDay): no morning at home and no friends — school, the lessons, the 종례 ----
+function edDaySave(){try{const d=DAY;DAY=ED_DAY+1;saveDay();DAY=d;const s=JSON.parse(localStorage.getItem('haru_save')||'null');if(!s)return;
+  s.pre={start:DAYMEET[ED_DAY]||null,heart0:DAYHEART[ED_DAY]||null};localStorage.setItem('haru_save',JSON.stringify(s))}catch(e){}}// pre: Day 16's start, for 「16일차 다시 하기」 after a reload
+function edDay(){const m=document.getElementById('modal');m.classList.remove('on');document.getElementById('mcard').className='card';
+ setDay(ED_DAY);PICKS=[];D2CHOICE={};TALKED.clear();TODAY.clear();dinnerDone=false;CHOICE=null;RV_DONE.delete(ED_DAY);if(typeof sceneFx==='function')sceneFx('now');
+ FLAGS.EDAY=1;if(FLAGS.ED){ED=FLAGS.ED;edDaySave();busy=true;fade(d2Home);return}// reloaded after the result: the evening
+ ED=null;edDaySave();stage='d2_elect';setGoal('');busy=true;bgm('day');fade(()=>{load('hall');say(EDL.next,edElection)})}
 // ---- the 종례 ----
 function edElection(){stage='d2_elect';setGoal('');ED=edResult();FLAGS.ED=ED;const L=EDL;
  const P=n=>()=>showPic(n),X=()=>showPic(null);const open=L.open.slice(0,3).concat([P('ed_open')],L.open.slice(3),edM('jiho')>=4?L.jiho4:[],L.sua,edM('sua')>=7?L.sua7:[],[P('ed_speech')],L.me);
@@ -82,7 +90,7 @@ function edScene(){const R=ED,L=EDL,e=R.ed,iWon=R.rank===1,f=R.f1,fr=f[0]?edFr(f
   if(R.bffs.includes('sua'))edPlace('hall',['sua'],L.suaShort,lib);else lib();return}
  if(e===5){edSay([P('ed_5')].concat(L.ED5.pre,[X],fr,f[1]?edFr(f[1]):[],L.ED5.end),home);return}
  edSay([P('ed_7')].concat(L.ED7.pre,[X],fr,L.ED7.end),home)}
-// ---- the evening: the two friends one line each (their part's first line of mine), then the election, then the speech ----
+// ---- the evening of the election day: the election, then the speech (no friends were met that day, so PICKS is empty) ----
 {const _d=dinner2;dinner2=function(){if(DAY!==ED_DAY||!FLAGS.ED)return _d.apply(this,arguments);ED=FLAGS.ED;const L=EDL,R=ED,e=R.ed,iWon=R.rank===1;
  let ls=L.eve.slice();for(const id of PICKS){const l=evePart(id).find(x=>Array.isArray(x)&&x[0]==='me');if(l)ls.push(l)}
  ls=ls.concat(L.eveAsk,e===1?L.E1:e===4?(iWon?L.E4me:L.E4them):e===6?(iWon?L.E6me:L.E6them):L.Elost.concat(e===2?(R.bffs[0]==='sua'?L.E2sua:L.E2):e===3?L.E3:e===5?L.E5:L.E7),L.speech[R.speech]||[]);
@@ -105,13 +113,17 @@ function edCard(){const R=ED,m=document.getElementById('modal'),c=document.getEl
   const h0=DAYHEART[ED_DAY]||(E&&E.heart0);if(h0){for(const k in HEART)delete HEART[k];Object.assign(HEART,h0)}if(!DAYMEET[ED_DAY]&&E&&E.start)DAYMEET[ED_DAY]=E.start;ED=null;startDay(ED_DAY)}}
 {const _e=end2;end2=function(){if(DAY!==ED_DAY||!FLAGS.ED)return _e.apply(this,arguments);ED=FLAGS.ED;edSave();
  const show=()=>{edSave();edCard()};if(!RV_DONE.has(DAY)&&!/[?&]norv/.test(location.search)){RV_DONE.add(DAY);wordReview(show)}else show()}}
-// the afternoon of Day 16 ends in the election instead of 「방과 후!」
-{const _l=lessons;lessons=function(part){if(DAY===ED_DAY&&part==='pm'&&!FLAGS.ED){if(typeof saveMid==='function')saveMid('class');setGoal('');busy=true;edElection();return}return _l.apply(this,arguments)}}
-// 「이어 하기」 after the ending shows the ending card again (there is no Day 17); an older save past Day 16 plays Day 16
+// Day 16 ends like any day; its day-end card leads to the election day (no 「17일차」 on the button)
+{const _h=dayHasContent;dayHasContent=function(n){return n===ED_DAY+1?true:_h.apply(this,arguments)}}
+{const c=document.getElementById('mcard');if(c)new MutationObserver(()=>{const b=document.getElementById('gonext');if(!b||b.dataset.ed||DAY!==ED_DAY||(FLAGS&&FLAGS.ED))return;
+  b.dataset.ed='1';b.textContent=tr('다음 날 시작');b.onclick=edDay}).observe(c,{childList:true,subtree:true})}
+// a save made on the election day carries no mid-day state: it resumes at 「다음 날」, or at the evening once the result is in
+{const _h=d2Home;d2Home=function(){const r=_h.apply(this,arguments);if(FLAGS&&FLAGS.EDAY)edDaySave();return r}}// (ux.js saves a mid-day state on the way home; saveMid itself cannot be wrapped from here)
+// 「이어 하기」 after the ending shows the ending card again; a save past Day 16 is the election day
 {const _c=contGame;contGame=function(s){if(s&&s.end&&s.end.r){MEET={...(s.meet||{})};FLAGS={...(s.flags||{})};ED=s.end.r;FLAGS.ED=ED;if(s.end.heart0)DAYHEART[ED_DAY]={...s.end.heart0};if(s.end.start)DAYMEET[ED_DAY]=s.end.start;
   setDay(ED_DAY);load('home_pm');edCard();return}
- if(s&&s.day>ED_DAY){s={...s,day:ED_DAY};delete s.mid}return _c.call(this,s)}}
-{const _sd=startDay;startDay=function(n){if(n===ED_DAY){ED=null;if(FLAGS)delete FLAGS.ED}const r=_sd.apply(this,arguments);if(n===ED_DAY&&FLAGS)delete FLAGS.ED;return r}}
+ if(s&&s.day>ED_DAY){MEET={...(s.meet||{})};FLAGS={...(s.flags||{})};if(s.pre){if(s.pre.heart0)DAYHEART[ED_DAY]={...s.pre.heart0};if(s.pre.start)DAYMEET[ED_DAY]=s.pre.start}edDay();return}return _c.call(this,s)}}
+{const _sd=startDay;startDay=function(n){if(n===ED_DAY+1){edDay();return}if(n===ED_DAY){ED=null;if(FLAGS){delete FLAGS.ED;delete FLAGS.EDAY}}const r=_sd.apply(this,arguments);if(n===ED_DAY&&FLAGS){delete FLAGS.ED;delete FLAGS.EDAY}return r}}
 
 // ending pictures (drawn 11/07 with the Gemini API); the ones that show me have a boy and a girl version
 for(const n of ['ed_open','ed_speech','ed_1s','ed_1j','ed_4','ed_6','ed_5'])HEROPIC.add(n);

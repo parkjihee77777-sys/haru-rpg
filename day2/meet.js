@@ -79,7 +79,7 @@ d2Class=function(){stage='d2_class';load('class');say([['nar','',DAY===2?'둘째
 function needToday(){return Math.min(2,friendsToday().length)}
 d2Goal=function(){const left=friendsToday().filter(i=>!PICKS.includes(i));
  if(PICKS.length>=needToday()||!left.length){if(stage==='d2_class'){setGoal('');setTimeout(()=>lessons('pm'),300)}return}
- setGoal(PICKS.length?'점심시간! 한 친구를 더 만나 보기':'오늘 이야기할 친구 2명 고르기',left,id=>PICKS.includes(id),` (${PICKS.length}/${needToday()})`)};
+ setGoal(PICKS.length?'한 친구를 더 만나 보기':'오늘 이야기할 친구 2명 고르기',left,id=>PICKS.includes(id),` (${PICKS.length}/${needToday()})`)};
 // a kid a scene brings along walks in from the way into the school (the map's door) to their spot; a seated one fades in at the desk
 function comeOver(w,k,from){const n=sprite(w[0],w[1],w[2],w[3]);if(w[3]&&typeof w[3]==='object'){n.el.style.opacity=0;n.el.style.transition='opacity .7s';requestAnimationFrame(()=>requestAnimationFrame(()=>{n.el.style.opacity=1}));return n}
  const st=from||OUT[MAP]||(MAPS[MAP]&&MAPS[MAP].start);if(!st)return n;const tx=w[1],ty=w[2];let p=findPath(st[0],st[1],tx,ty);if(!p||!p.length)return n;
@@ -176,8 +176,8 @@ d2Talk=function(id){const e=epNext(id,EPIDX[id]);
 // ---- lessons: the class at their desks listening to the teacher (a picture over the classroom; the same lines as before) ----
 const LESSON_PICS=['lesson_1','lesson_2','lesson_3'];// morning pictures (scenes/<name>.jpg), the last one is the afternoon; none = lines on the classroom map
 lessons=function(part){setGoal('');busy=true;fade(()=>{if(MAP!=='class')load('class');
- const am=[['nar','','딩동댕— 수업 시작 종이 울렸다.'],['nar','','선생님: 「자, 교과서 펴세요.」'],['think','smile','(아까 일이 자꾸 생각난다.)'],['nar','','오전 수업이 하나씩 지나갔다.'],['nar','','딩동댕— 점심시간!']];
- const pm=[['nar','','딩동댕— 수업 시작 종이 울렸다.'],['nar','','오후 수업이 천천히 지나갔다.'],['nar','','딩동댕— 마지막 종이 울렸다. 방과 후!']];
+ const am=[['nar','','딩동댕— 수업 시작 종이 울렸다.'],['nar','','선생님: 「자, 교과서 펴세요.」'],['think','smile','(아까 일이 자꾸 생각난다.)'],['nar','','수업이 하나씩 지나갔다.'],['nar','','딩동댕— 수업 끝 종이 울렸다.']];
+ const pm=[['nar','','딩동댕— 수업 시작 종이 울렸다.'],['nar','','남은 수업이 천천히 지나갔다.'],['nar','','딩동댕— 마지막 종이 울렸다. 방과 후!']];
  const n=LESSON_PICS.length,pic=!n?null:part==='am'?LESSON_PICS[DAY%Math.max(1,n-1)]:LESSON_PICS[n-1];
  (pic?(ls,cb)=>scene(pic,ls,cb):say)(part==='am'?am:pm,()=>{if(part==='am')d2Goal();else{stage='d2_after';setGoal('방과 후! 나가는 길로 가서 집에 가기','out')}})})};
 // ---- evening: Mom asks, each friend's part follows ----
@@ -263,17 +263,20 @@ function dadPang(lines){const ls=(lines||[]).concat(...(typeof PICKS!=='undefine
 // - 등교·급식·종례·하교 칸은 하루에 한 이야기만(두 번 등교하거나 밥을 두 번 먹지 않게).
 // - 같은 날 부딪치는 사실(비 오는 날↔맑은 날, 요일, 체육이 없는 날↔체육 이야기, 담임 출장↔담임이 있는 이야기)은 함께 나오지 않는다.
 // - 첫 친구를 고를 때 그 뒤에 만날 수 있는 친구가 남아 있어야 한다(혼자 끝나는 날이 없게).
-// - 아무도 맞지 않으면 막지 않는다(그날이 멈추지 않게). 시험 모드는 규칙 없음. 선거 날(ED_DAY)은 결말이 오후에 시작하므로 그 전(점심 놀이)까지만.
+// - 아무도 맞지 않으면 막지 않는다(그날이 멈추지 않게). 시험 모드는 규칙 없음. 선거는 16일차 다음 날이라(ending.js) 16일차도 보통 날과 같다.
 {window.EP_TIME={"haeun":[[2,2,0],[6,6,1],[2,2,0],[3,3,1],[4,4,1],[2,2,0],[4,4,1],[1,1,0],[6,6,1],[2,2,0,["nope"]],[6,6,0],[2,2,0],[6,6,1],[4,4,1],[2,2,0]],"haneul":[[1,1,1],[2,2,0],[2,2,0],[2,2,1],[1,1,1],[3,3,0],[4,4,1],[5,5,0],[2,2,1],[2,2,0],[2,2,0],[5,5,1],[6,6,1],[2,2,0,["noteacher"]],[1,1,1]],"hangyeol":[[2,5,0],[2,5,0],[4,4,1],[4,4,0],[2,5,0],[2,5,0],[2,5,0,["day금"]],[7,7,0,["wet"]],[2,5,0],[2,5,0],[2,5,0],[6,6,0],[3,3,1],[2,5,0],[2,5,0,["pe"]]],"haram":[[3,3,0],[2,5,0],[2,5,0],[2,5,0],[3,3,2],[3,3,0],[2,2,0],[2,5,0],[2,5,0],[2,2,4],[6,6,1],[1,1,1],[6,6,0],[2,2,3],[2,5,0]],"hyeeun":[[2,5,0],[2,5,0],[3,3,0,["wet"]],[2,2,0],[2,5,0,["pe"]],[2,5,0,["pe"]],[2,5,0],[2,2,0],[3,3,0],[2,5,0],[6,6,1],[2,5,0],[2,5,0,["sun"]],[2,5,0,["pe"]],[2,5,0]],"jiho":[[2,5,0],[2,5,0,["pe"]],[2,5,0],[2,5,0,["wet"]],[2,5,0,["wet"]],[2,5,0,["pe"]],[6,6,0,["pe"]],[2,5,0,["pe"]],[2,5,0,["pe"]],[3,3,1],[2,5,0],[2,4,0],[2,5,0,["sun"]],[2,5,0],[2,5,0]],"jihoon":[[4,4,1,["sun"]],[6,6,1],[4,4,0],[2,2,0],[6,6,1,["sun"]],[4,4,0],[2,2,0],[4,4,0],[4,4,0],[2,2,1],[4,4,0,["wet"]],[2,2,0],[6,6,1],[4,4,1,["sun"]],[6,6,1,["sun"]]],"junho":[[4,4,1],[2,2,0,["pe"]],[4,4,1],[6,6,0],[4,4,1],[4,4,0],[4,4,1],[2,2,0],[4,4,1,["teacher"]],[4,4,1],[4,4,1],[4,4,1],[2,5,0,["pe"]],[4,4,0],[4,4,1]],"minho":[[2,5,0],[4,4,1],[1,5,1],[1,1,0],[1,5,1],[6,6,0],[2,5,0,["pe"]],[7,7,0,["wet"]],[2,5,0],[2,5,0],[1,1,1],[4,4,1],[1,6,0],[1,6,0],[2,5,0]],"seah":[[4,4,1,["sun"]],[2,2,0],[2,2,0],[3,3,0],[4,4,3],[2,2,0,["pe"]],[2,2,0],[4,4,0,["wet"]],[2,2,0],[2,2,0],[4,4,1],[2,2,0],[2,2,0],[3,3,0],[4,4,1,["sun"]]],"siwoo":[[1,1,1],[2,5,0],[2,5,0],[3,3,1],[1,1,1],[2,2,0,["wet","day목","nope"]],[2,5,0],[2,5,0],[4,4,1],[2,5,0],[4,4,1],[6,6,0],[2,5,0],[2,5,0],[6,6,0]],"sua":[[1,6,0],[2,5,0],[2,6,0],[3,4,1],[2,5,0],[2,5,0,["pe"]],[2,5,0],[2,5,1],[1,5,1],[4,4,1],[2,2,1],[1,6,0],[1,6,0],[2,5,1],[1,6,0]],"yena":[[2,2,0],[6,6,1],[2,2,0],[2,2,1],[2,2,0],[2,2,0],[2,2,0],[2,2,0],[2,2,1],[2,2,0],[2,2,0],[2,2,0],[4,4,0],[2,2,0],[2,2,0]],"youngmin":[[6,6,0],[1,1,1],[2,2,0],[2,2,0],[5,5,0],[2,2,0],[2,2,0],[4,4,1,["day화"]],[2,2,0],[1,1,1],[4,4,0],[5,5,0],[4,4,0],[6,6,0],[6,6,0,["sun"]]],"yuna":[[1,1,0],[2,2,0],[6,6,0],[4,4,1],[1,1,1],[4,4,2],[2,2,0],[1,1,1],[3,3,1],[5,5,0],[2,2,0],[2,2,0],[6,6,1],[2,2,1,["pe"]],[2,2,0]]};
- const ONCE=new Set([1,3,6,7]),Z2S=[0,0,0,1,1,2,3,3];
+ // (12/09 owner) 하루의 시계를 없앴다: 종례·방과 후·하교 이야기(표에서 6·7로 시작)만 그날 마지막에 오고, 나머지는 어떤 순서로든 만난다(아침·급식·점심 놀이 순서를 따지지 않는다). 겹치면 안 되는 사실(비·맑음, 체육, 요일, 담임)은 그대로.
+ // 영민: 1번째(「아침이다」)는 방과 후가 아니고, 8번째(「마지막 시간이 끝났다. 집에 가기 전에」)가 방과 후다.
+ EP_TIME.youngmin[0]=[1,1,0];EP_TIME.youngmin[7]=[6,6,0,['day화']];
+ const ONCE=new Set([6,7]),Z2S=[0,0,0,1,1,2,3,3];
  const idOf=e=>{if(!e||!window.EP)return null;for(const k in EP)if(Array.isArray(EP[k])&&EP[k].includes(e))return k;return null};
- const tOf=(id,e)=>{if(!e||e.vote||!window.EP_TIME)return null;const L=EP[id],i=L?L.indexOf(e):-1,r=i>=0&&EP_TIME[id]&&EP_TIME[id][i];return r?{lo:r[0],hi:r[1],sp:r[2],tag:r[3]||[]}:null};
+ const tOf=(id,e)=>{if(!e||e.vote||!window.EP_TIME)return null;const L=EP[id],i=L?L.indexOf(e):-1,r=i>=0&&EP_TIME[id]&&EP_TIME[id][i];if(!r)return null;return r[0]>=6?{lo:6,hi:6,sp:0,tag:r[3]||[]}:{lo:2,hi:5,sp:0,tag:r[3]||[]}};// 방과 후와 하굣길은 한 묶음: 하루에 하나, 그날 마지막에만(등교하자마자 첫 번째로 만나지 않는다)
  window.epTime=e=>{const id=idOf(e);return id?tOf(id,e):null};
  window.epSlot=function(e){if(!e)return null;if(e.slot!=null)return e.slot;const t=epTime(e);return t?Z2S[t.lo]:null};
  window.epLate=e=>epSlot(e)===3;
  const nextOf=f=>epNext(f,EPIDX[f]);
  const isTest=()=>typeof TESTER!=='undefined'&&!!TESTER;
- const isED=()=>typeof ED_DAY!=='undefined'&&DAY===ED_DAY;
+ const isED=()=>false;// (12/09 사장님) 선거는 16일차 다음 날로 옮겼다: 16일차도 보통 날이라 방과 후 이야기를 만날 수 있다
  let tDay=-1,EFF={},AM=false,PM=false;// EFF[id] = {z: 시작 칸, sp, tag} 오늘 시작한 이야기
  const sync=()=>{if(tDay!==DAY){tDay=DAY;EFF={};AM=false;PM=false}};
  const CLASH=(a,b)=>(a.includes('wet')&&b.includes('sun'))||(a.includes('sun')&&b.includes('wet'))||(a.includes('pe')&&b.includes('nope'))||(a.includes('nope')&&b.includes('pe'))
@@ -292,18 +295,17 @@ function dadPang(lines){const ls=(lines||[]).concat(...(typeof PICKS!=='undefine
  window.slotBlocked=function(id){const w=why(id);if(!w)return false;// 다른 누구도 지금 안 되면 막지 않는다
   return cands(id).some(f=>!why(f))};
  const _ls=lessons;
- const play=(part,cb)=>{const am=[['nar','','딩동댕— 수업 시작 종이 울렸다.'],['nar','','선생님: 「자, 교과서 펴세요.」'],['nar','','오전 수업이 하나씩 지나갔다.'],['nar','','딩동댕— 점심시간!']];
-  const pm=[['nar','','딩동댕— 수업 시작 종이 울렸다.'],['nar','','오후 수업이 천천히 지나갔다.'],['nar','','딩동댕— 마지막 종이 울렸다. 방과 후!']];
+ const play=(part,cb)=>{const am=[['nar','','딩동댕— 수업 시작 종이 울렸다.'],['nar','','선생님: 「자, 교과서 펴세요.」'],['nar','','수업이 하나씩 지나갔다.'],['nar','','딩동댕— 수업 끝 종이 울렸다.']];
+  const pm=[['nar','','딩동댕— 수업 시작 종이 울렸다.'],['nar','','남은 수업이 천천히 지나갔다.'],['nar','','딩동댕— 마지막 종이 울렸다. 방과 후!']];
   const n=LESSON_PICS.length,pic=!n?null:part==='am'?LESSON_PICS[DAY%Math.max(1,n-1)]:LESSON_PICS[n-1];
   if(part==='am')AM=true;else{AM=true;PM=true}busy=true;setGoal('');const back=MAP;fade(()=>{if(MAP!=='class')load('class');(pic?(ls,c)=>scene(pic,ls,c):say)(part==='am'?am:pm,()=>{busy=false;if(back!=='class')fade(()=>{load(back);cb()});else cb()})})};
  window.busyLines=function(id,sl,tomorrow){const R=["아, 지금 선생님 심부름 가야 해.", "미안, 지금 숙제 마저 해야 돼.", "지금 다른 친구랑 약속이 있어.", "앗, 지금 물 마시러 가던 길이야."],TD=["아침에 얘기하자!", "점심시간에 얘기하자!", "오후에 얘기하자!", "수업 끝나고 얘기하자!"],TM=["내일 아침에 얘기하자!", "내일 점심시간에 얘기하자!", "내일 오후에 얘기하자!", "내일 수업 끝나고 얘기하자!"];
-  let h=DAY;for(const c of id)h+=c.charCodeAt(0);const k=Math.max(0,Math.min(3,sl==null?0:sl));return[[id,'smile',R[h%4]],[id,'smile',(tomorrow?TM:TD)[k]]]};
+  let h=DAY;for(const c of id)h+=c.charCodeAt(0);if(sl===-1)return[[id,'smile',R[h%4]],[id,'smile',tomorrow?'내일 얘기하자!':'이따가 얘기하자!']];const k=Math.max(0,Math.min(3,sl==null?0:sl));return[[id,'smile',R[h%4]],[id,'smile',(tomorrow?TM:TD)[k]]]};
  {const _g=d2Goal;d2Goal=function(){const _ft=friendsToday;friendsToday=function(){const r=_ft();return r.filter(f=>PICKS.includes(f)||!slotBlocked(f))};try{return _g.apply(this,arguments)}finally{friendsToday=_ft}}}
  const _dl=d2Talk;d2Talk=function(id){sync();const e=nextOf(id),t=tOf(id,e);
   if(navigator.webdriver||isTest()||!t||stage!=='d2_class'||PICKS.includes(id)||EFF[id]||PICKS.length>=needToday())return _dl(id);
-  if(slotBlocked(id)){const w=why(id);say(busyLines(id,Z2S[t.lo],w==='past'));return}
+  if(slotBlocked(id)){const w=why(id);say(busyLines(id,t.lo>=6?3:-1,w==='past'));return}
   const st=state();let z=fit(t,st);if(z==null)z=Math.max(st.clock,t.lo);// 아무도 안 맞는 날: 막지 않고 그대로
-  if(z>=3&&!st.am)return play('am',()=>d2Talk(id));
   if(z>=6&&!st.pm)return play('pm',()=>d2Talk(id));
   EFF[id]={z,sp:t.sp,tag:t.tag};return _dl(id)};
  lessons=function(part){sync();if(isTest())return _ls(part);const st=state();if(part==='am'&&st.am){busy=false;d2Goal();return}if(part==='pm'&&st.pm){busy=false;stage='d2_after';setGoal('방과 후! 나가는 길로 가서 집에 가기','out');return}if(part==='am')AM=true;else{AM=true;PM=true}return _ls(part)};
@@ -340,3 +342,10 @@ function dadPang(lines){const ls=(lines||[]).concat(...(typeof PICKS!=='undefine
  const _dp=d2People;d2People=function(id){const ps=_dp(id);return ps.filter(p=>!(LEFT[p[0]]===id&&PICKS.includes(p[0])))};
  const _sd=startDay;startDay=function(n){for(const k in LEFT)delete LEFT[k];return _sd.apply(this,arguments)};
  const _l=lessons;lessons=function(){for(const k in LEFT)if(LEFT[k]==='class')delete LEFT[k];return _l.apply(this,arguments)}}
+// (12/09 owner) 시계 없앤 뒤 종소리·목표·바쁜 친구 말: 번역
+(window.T["en"]=window.T["en"]||{});Object.assign(window.T["en"],{"수업이 하나씩 지나갔다.": "The classes went by one by one.", "딩동댕— 수업 끝 종이 울렸다.": "Ding-dong-dang— The bell rang. Class was over.", "남은 수업이 천천히 지나갔다.": "The rest of the classes went by slowly.", "한 친구를 더 만나 보기": "Meet one more friend", "내일 얘기하자!": "Let's talk tomorrow!", "이따가 얘기하자!": "Let's talk later!"});
+(window.T["id"]=window.T["id"]||{});Object.assign(window.T["id"],{"수업이 하나씩 지나갔다.": "Pelajaran berlalu satu per satu.", "딩동댕— 수업 끝 종이 울렸다.": "Ding dong— Bel tanda pelajaran selesai berbunyi.", "남은 수업이 천천히 지나갔다.": "Pelajaran yang tersisa berlalu pelan-pelan.", "한 친구를 더 만나 보기": "Temui satu teman lagi", "내일 얘기하자!": "Besok kita ngobrol, ya!", "이따가 얘기하자!": "Nanti kita ngobrol, ya!"});
+(window.T["vi"]=window.T["vi"]||{});Object.assign(window.T["vi"],{"수업이 하나씩 지나갔다.": "Các tiết học lần lượt trôi qua.", "딩동댕— 수업 끝 종이 울렸다.": "Reng reng— Chuông hết giờ học vang lên.", "남은 수업이 천천히 지나갔다.": "Các tiết học còn lại trôi qua chậm rãi.", "한 친구를 더 만나 보기": "Gặp thêm một bạn nữa", "내일 얘기하자!": "Mai mình nói chuyện nhé!", "이따가 얘기하자!": "Lát nữa mình nói chuyện nhé!"});
+(window.T["zh"]=window.T["zh"]||{});Object.assign(window.T["zh"],{"수업이 하나씩 지나갔다.": "课一节一节过去了。", "딩동댕— 수업 끝 종이 울렸다.": "叮咚当——下课铃响了。", "남은 수업이 천천히 지나갔다.": "剩下的课慢慢过去了。", "한 친구를 더 만나 보기": "再去见一个朋友", "내일 얘기하자!": "明天再聊吧！", "이따가 얘기하자!": "待会儿再聊吧！"});
+(window.T["ja"]=window.T["ja"]||{});Object.assign(window.T["ja"],{"수업이 하나씩 지나갔다.": "授業がひとつずつすぎていった。", "딩동댕— 수업 끝 종이 울렸다.": "キンコンカン— 授業おわりのチャイムが鳴った。", "남은 수업이 천천히 지나갔다.": "のこりの授業がゆっくりすぎていった。", "한 친구를 더 만나 보기": "もう一人の友だちに会ってみよう", "내일 얘기하자!": "あした 話そう！", "이따가 얘기하자!": "あとで 話そう！"});
+(window.T["ru"]=window.T["ru"]||{});Object.assign(window.T["ru"],{"수업이 하나씩 지나갔다.": "Уроки проходили один за другим.", "딩동댕— 수업 끝 종이 울렸다.": "Дин-дон-дан — звенит звонок, урок закончился.", "남은 수업이 천천히 지나갔다.": "Оставшиеся уроки тянутся медленно.", "한 친구를 더 만나 보기": "Познакомиться ещё с одним другом", "내일 얘기하자!": "Давай поговорим завтра!", "이따가 얘기하자!": "Давай поговорим попозже!"});

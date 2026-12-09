@@ -9,7 +9,10 @@ const pid=()=>{let p=ls('haru_pid');if(!p){try{p=crypto.randomUUID()}catch(e){p=
 const src=()=>{try{const f=(new URLSearchParams(location.search).get('from')||'').replace(/[^\w.-]/g,'').slice(0,40);if(f&&!ls('haru_src'))ls('haru_src',f)}catch(e){}
  const s=ls('haru_src');if(s)return s;
  try{const c=JSON.parse(ls('haru_class')||'null');if(c&&c.c)return 'class:'+c.c}catch(e){}return 'direct'};
-const grade=()=>{const g=parseInt(ls('haru_grade'),10);return g>=1&&g<=6?g:null};
+// (12/09) 반 주소로 들어온 아이는 학년을 동물(자리)마다 따로 기억한다(한 기기를 번갈아 써도 안 섞이게). 반 없이 하는 게임은 기기당 한 번(haru_grade).
+const CLASSURL=(()=>{try{return !!(new URLSearchParams(location.search).get('c')||'').replace(/[^A-Za-z0-9]/g,'')}catch(e){return false}})();
+const seatKey=()=>{try{const c=JSON.parse(ls('haru_class')||'null');if(c&&c.c&&c.s)return 'haru_grade@'+c.c+':'+c.s}catch(e){}return ''};
+const grade=()=>{const g=parseInt(ls(seatKey()||'haru_grade'),10);return g>=1&&g<=6?g:null};
 function sendChoice(o){if(!ON)return;try{
  const body=JSON.stringify({ts:new Date().toISOString(),src:src(),pid:pid(),grade:grade(),day:o.day,char:o.char,scene:o.scene,choice:o.choice,lang:o.lang,mode:o.mode});
  let ok=false;try{ok=!!(navigator.sendBeacon&&navigator.sendBeacon(LOGURL,new Blob([body],{type:'text/plain'})))}catch(e){}
@@ -45,11 +48,17 @@ const NOTE='수업 개선과 연구를 위해 선택 내용이 익명으로 기�
 if(ON&&typeof start==='function'){const _start=start;start=function(){const a=arguments,self=this;
  const c=document.getElementById('mcard'),m=document.getElementById('modal');
  const go=()=>{const r=_start.apply(self,a);try{if(c&&c.classList.contains('lcard')&&!c.querySelector('.rnote'))c.insertAdjacentHTML('beforeend',`<p class="rnote">${NOTE}</p>`)}catch(e){}return r};
- if(ls('haru_grade')!==null||!c||!m)return go();
+ if(CLASSURL||ls('haru_grade')!==null||!c||!m)return go();// 반 주소: 여기서 묻지 않고 동물을 고른 뒤에 묻는다(classroom.js)
+ askGrade('haru_grade',go)}}
+// 학년 카드: 고르면 key 에 적고 go
+function askGrade(key,go){const c=document.getElementById('mcard'),m=document.getElementById('modal');
  try{c.classList.add('lcard');
   c.innerHTML=`<h2>몇 학년이에요?</h2><p class="sub">Lớp mấy? · 几年级？ · 何年生？ · Какой класс? · What grade?</p><div class="grade">${[1,2,3,4,5,6].map(n=>`<button data-g="${n}">${n}<small>학년</small></button>`).join('')}</div><button class="gskip">비밀이에요 🤫</button><p class="rnote">${NOTE}</p>`;
   m.classList.add('on');
-  c.querySelectorAll('.grade button').forEach(b=>b.onclick=()=>{ls('haru_grade',b.dataset.g);go()});
-  c.querySelector('.gskip').onclick=()=>{ls('haru_grade','null');go()};
- }catch(e){return go()}}}
+  const done=v=>{ls(key,v);c.classList.remove('lcard');c.innerHTML='<p>…</p>';go()};// 다음 화면을 기다리는 동안 두 번 눌리지 않게
+  c.querySelectorAll('.grade button').forEach(b=>b.onclick=()=>done(b.dataset.g));
+  c.querySelector('.gskip').onclick=()=>done('null');
+ }catch(e){return go()}}
+// classroom.js 가 동물을 고른 바로 뒤에 쓴다: 이 동물이 이 기기에서 아직 학년을 안 골랐으면 묻는다
+window.HARU_GRADE={need:()=>{const k=seatKey();return !!(ON&&k&&ls(k)===null)},ask:go=>{const k=seatKey();if(!k)return go();askGrade(k,go)}};
 }

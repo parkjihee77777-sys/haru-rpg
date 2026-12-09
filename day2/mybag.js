@@ -57,7 +57,8 @@ function trayItems(k){const t=(OBJ[MAP]||[]).find(o=>o[0]===k);const near=(OBJ[M
  find=function(k,done,goal,label){const force=TRAY_NEXT;TRAY_NEXT=null;
   const use=force===true||(force!==false&&DAY>=2&&!/^home/.test(MAP)&&(hardToSee(k)||BODY_PARTS.has(k)));
   if(!use)return _findTray(k,done,goal,label);
-  const im=new Image();im.onload=()=>bagFind(k,trayItems(k),goal||'「{x}」 찾기',done);im.onerror=()=>_findTray(k,done,goal,label);im.src=`items/${k}.png`}}
+  // busy while the picture loads (12/09): on a slow network a tap on the friend in that moment started the same scene a second time (meeting counted twice, a story skipped)
+  const im=new Image();busy=true;im.onload=()=>bagFind(k,trayItems(k),goal||'「{x}」 찾기',done);im.onerror=()=>{busy=false;_findTray(k,done,goal,label)};im.src=`items/${k}.png`}}
 // ---- two-step finds (trial, 10/28): tap the place, then pick the thing from a close-up ----
 // A thing lying on the map is no longer hunted as a tiny spot: the area around it (and a kid sitting or standing right there)
 // opens the close-up tray with the thing and a few others from around it, so small or hidden things are always seen clearly.
