@@ -1,7 +1,8 @@
-// (11/10 owner) visit stats: where people come from and how many — sent to noveltoeic.com/api/haru, seen at noveltoeic.com/haru-stats
+// (11/10 owner) visit stats: where people come from and how many — seen at admin.cloudladder.co.kr (moved from noveltoeic.com/haru-stats 12/08)
+// (12/08 owner) sent to both places for a while to compare numbers; drop the noveltoeic line once they match
 // sends only a random device id, the source, the chosen language and the day reached. Tester devices and robots are not counted.
 {
-const URL_='https://www.noveltoeic.com/api/haru';
+const URLS=['https://admin.cloudladder.co.kr/api/haru','https://www.noveltoeic.com/api/haru'];
 // (11/10 owner) tester-mode visits count too (institutions may have the test link), marked 「- 테스트판」; only the owner's own devices (?me=1, remembered; ?me=0 undoes) are left out
 let off=false,tester=false;try{const q=new URLSearchParams(location.search).get('me');if(q==='1')localStorage.setItem('haru_me','1');if(q==='0')localStorage.removeItem('haru_me');off=localStorage.getItem('haru_me')==='1';tester=localStorage.getItem('haru_test')==='1'}catch(e){}
 if(navigator.webdriver||/^(localhost|127\.)/.test(location.hostname)&&!/stattest=1/.test(location.search))off=true;
@@ -15,7 +16,7 @@ function param(name){const m=new RegExp('[?&]'+name+'=([^&#]*)').exec(location.s
 function src(){const u=param('utm_source')||param('from')||param('src');if(u)return u;
  try{const r=document.referrer&&new URL(document.referrer).hostname.replace(/^www\./,'');if(r&&r!==location.hostname)return r}catch(e){}return ''}
 function send(o){if(off)return;o.v=vid;const b=JSON.stringify(o);
- try{fetch(URL_,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b,keepalive:true,mode:'cors'}).catch(()=>{})}catch(e){}}
+ for(const u of URLS)try{fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:b,keepalive:true,mode:'cors'}).catch(()=>{})}catch(e){}}
 const sent=new Set();function once(e,d){const k=e+d;if(sent.has(k))return;sent.add(k);const o={e,d};if(e==='day'&&d===1)try{o.l=UI+'/'+LANG}catch(x){}send(o)}
 addEventListener('load',()=>setTimeout(()=>send({e:'open',s:(src()||'바로 들어옴')+(tester?' - 테스트판':'')}),500));
 // day 1 starts when a language is picked; later days through startDay
