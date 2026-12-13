@@ -89,7 +89,7 @@ contGame=function(s){const M=s.mid&&s.mid.start?s.mid:null;MEET={...((M&&M.start
   c.innerHTML=`<h2>${tr('전학생 반장되기')}</h2><img class="face" src="faces/${s.hero}_smile.jpg" alt=""><p><button class="big" id="cont">▶ ${tr('{n}일차부터 이어 하기').replace('{n}',s.day)}</button></p><div class="minor"><button class="ghost" id="fresh">${tr('새로 시작하기')}</button></div>`;
   m.classList.add('on');
   document.getElementById('cont').onclick=()=>{c.classList.remove('contcard');HERO=s.hero;Object.assign(HEART,s.heart||{});(s.found||[]).forEach(k=>FOUND.add(k));HEART_D1={...((s.mid&&s.mid.dayHeart)||HEART)};chime();contGame(s)};
-  document.getElementById('fresh').onclick=()=>{c.classList.remove('contcard');_start()}};
+  document.getElementById('fresh').onclick=()=>{c.classList.remove('contcard');window.LANG_BACK=show;_start()}};
  if(UI==='ko')show();else{c.innerHTML='<p>…</p>';m.classList.add('on');loadI18n().then(show)}}}
 // after 「새로 시작하기」 the hero pick has no continue button between the hero cards
 {const _ph=pickHero;pickHero=function(){const r=_ph.apply(this,arguments);const b=document.getElementById('cont');if(b&&b.closest('p'))b.closest('p').remove();return r}}
@@ -120,10 +120,16 @@ function arrowTarget(){if(!me||!MAP||touring||talkOn||drag)return null;if(docume
  // nobody to meet on this map: the way out
  if(OUT[MAP]&&['d2_class','d2_after'].includes(stage))return[OUT[MAP][0],OUT[MAP][1]];return null}
 function placeArrow(){const p=arrowTarget();if(!p||onScreen(p[0],p[1])){arrow.style.display='none';arrowAt=null;return}
+ // (12/12) at the map's edge the screen cannot move any closer to a thing that is already in view (the blackboard along the top of a phone screen):
+ // the arrow would do nothing there, and it sat right on the middle of the 「이건 ~」 button so the button did not take taps
+ {const s=cam.s,W0=innerWidth,H0=innerHeight,tx=Math.max(0,Math.min(Math.max(0,MW*s-W0),p[0]*s-W0/2)),ty=Math.max(0,Math.min(Math.max(0,MH*s-H0),p[1]*s-H0/2)),ax=p[0]*s-cam.x,ay=p[1]*s-cam.y;
+  if(Math.abs(tx-cam.x)<3&&Math.abs(ty-cam.y)<3&&ax>=0&&ax<=W0&&ay>=0&&ay<=H0){arrow.style.display='none';arrowAt=null;return}}
  const W=innerWidth,H=innerHeight,cx=W/2,cy=H/2,sx=p[0]*cam.s-cam.x,sy=p[1]*cam.s-cam.y,dx=sx-cx,dy=sy-cy;
  const mx=W/2-40,top=110,bot=H-(document.getElementById('talk').classList.contains('on')?200:90);
  const kx=dx?mx/Math.abs(dx):1e9,ky=dy<0?(cy-top)/-dy:dy>0?(bot-cy)/dy:1e9,k=Math.min(kx,ky);
- arrow.style.left=(cx+dx*k)+'px';arrow.style.top=(cy+dy*k)+'px';arrow.firstChild.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;arrow.style.display='flex';arrowAt=p}
+ arrow.style.left=(cx+dx*k)+'px';arrow.style.top=(cy+dy*k)+'px';arrow.firstChild.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;arrow.style.display='flex';arrowAt=p;
+ // (12/12) never on top of the open 「이건 ~」 button: the button is what the child is about to press
+ if(bubble&&bubble.isConnected){const a=arrow.getBoundingClientRect(),b=bubble.getBoundingClientRect();if(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top){arrow.style.display='none';arrowAt=null}}}
 arrow.addEventListener('pointerdown',e=>e.stopPropagation());
 arrow.onclick=e=>{e.stopPropagation();if(!arrowAt)return;const s=cam.s,W=innerWidth,H=innerHeight,maxX=Math.max(0,MW*s-W),maxY=Math.max(0,MH*s-H);
  const to={x:Math.max(0,Math.min(maxX,arrowAt[0]*s-W/2)),y:Math.max(0,Math.min(maxY,arrowAt[1]*s-H/2))},from={x:cam.x,y:cam.y},t0=performance.now();
@@ -333,3 +339,19 @@ NAME.hajun='하준';SZ.hajun=[0.968,0.988,0.8];
 {const PHONE=()=>innerWidth<700,TBL=[740,350,1100,600];
  const _za=zoomAt;zoomAt=function(x,y){if(PHONE()&&MAP==='home_am'&&DAY>=2&&x>=TBL[0]&&x<=TBL[2]&&y>=TBL[1]&&y<=TBL[3])return TBL;return _za(x,y)};
  const _oz=openZoom;openZoom=function(z){if(z!==TBL)return _oz(z);const L=OBJ[MAP]||[],t=['table',911,505,60];L.push(t);try{return _oz(z)}finally{const i=L.indexOf(t);if(i>=0)L.splice(i,1)}}}
+// ===== (12/12) small notes never sit on the goal bar or the talk panel =====
+// the 「화면을 끌어서…」 hint moves up above whichever of them lies under it (the goal bar moved to the bottom of a phone screen, a tall talk panel);
+// the ♥ toast moves below a goal bar that is tall enough to reach it. Both go back to their own place as soon as it is free.
+{let hintRaf=0;const fixNotes=()=>{const hit=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom+4&&a.bottom>b.top-4;
+ const g=document.getElementById('goal'),gr=g&&g.textContent?g.getBoundingClientRect():null,t=document.getElementById('talk'),tr2=t&&t.classList.contains('on')?t.getBoundingClientRect():null;
+ const h=document.querySelector('.panhint');
+ // while the hint is up it is placed every frame (a talk line that grows taller used to cover it until the next 120ms tick)
+ if(h&&!hintRaf){hintRaf=1;const tick=()=>{if(document.querySelector('.panhint')){fixNotes();requestAnimationFrame(tick)}else hintRaf=0};requestAnimationFrame(tick)}
+ if(h){h.style.bottom='';for(const q of [gr,tr2,gr]){if(!q||!q.height||q.top<innerHeight*.35)continue;if(hit(h.getBoundingClientRect(),q))h.style.bottom=(innerHeight-q.top+12)+'px'}}
+ const ts=document.getElementById('toast');
+ const z=(document.documentElement.classList.contains('pc')&&window.PCZ)||1;
+ // the toast rises 10px as it fades, so it keeps 16px under the bar
+ if(ts){ts.style.top='';if(ts.children.length&&gr&&gr.height&&gr.top<innerHeight*.5){const r=ts.getBoundingClientRect();if(r.left<gr.right&&r.right>gr.left&&r.top-16<gr.bottom&&r.bottom>gr.top)ts.style.top=(gr.bottom+16)+'px'}}
+ // a goal bar already sitting in a top corner steps aside when the 📒 (or 🎵) button appears or grows next to it (the bar is only placed again once the hero stands still)
+ if(g&&gr&&g.classList.contains('low')){const p=g.dataset.pos,e=document.getElementById(p==='tr'?'bag':p==='tl'?'mute':''),q=e&&getComputedStyle(e).display!=='none'?e.getBoundingClientRect():null;
+  if(q&&q.width&&gr.left<q.right&&gr.right>q.left&&gr.top<q.bottom&&gr.bottom>q.top){if(p==='tr')g.style.right=((innerWidth-q.left+10)/z)+'px';else g.style.left=((q.right+10)/z)+'px'}}};setInterval(fixNotes,120)}

@@ -641,7 +641,7 @@ window.EP_WORDS_HG={
  rice_cake:{ko:'떡',en:'rice cake',id:'kue beras',vi:'bánh gạo',zh:'年糕',ja:'もち',ru:'рисовый пирожок'},
  mask:{ko:'가면',en:'mask',id:'topeng',vi:'mặt nạ',zh:'面具',ja:'おめん',ru:'маска'},
  sticker:{ko:'스티커',en:'sticker',id:'stiker',vi:'hình dán',zh:'贴纸',ja:'シール',ru:'наклейка'},
- hair_tie:{ko:'머리끈',en:'hair tie',id:'ikat rambut',vi:'dây buộc tóc',zh:'发圈',ja:'ヘアゴム',ru:'резинка'},
+ hair_tie:{ko:'머리끈',en:'hair tie',id:'ikat rambut',vi:'dây buộc tóc',zh:'发圈',ja:'ヘアゴム',ru:'резинка для волос'},
  magnet:{ko:'자석',en:'magnet',id:'magnet',vi:'nam châm',zh:'磁铁',ja:'じしゃく',ru:'магнит'},
  spoon:{ko:'숟가락',en:'spoon',id:'sendok',vi:'cái thìa',zh:'勺子',ja:'スプーン',ru:'ложка'},
  poster:{ko:'포스터',en:'poster',id:'poster',vi:'áp phích',zh:'海报',ja:'ポスター',ru:'плакат'},

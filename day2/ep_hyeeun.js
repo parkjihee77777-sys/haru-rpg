@@ -748,7 +748,7 @@ window.EP_WORDS_HE={
  gym_clothes:{ko:'체육복',en:'PE uniform',id:'baju olahraga',vi:'đồ thể dục',zh:'运动服',ja:'たいそうふく',ru:'спортивная форма'},
  toilet:{ko:'화장실',en:'restroom',id:'toilet',vi:'nhà vệ sinh',zh:'洗手间',ja:'トイレ',ru:'туалет'},
  soup:{ko:'국',en:'soup',id:'sup',vi:'canh',zh:'汤',ja:'スープ',ru:'суп'},
- school_gate:{ko:'교문',en:'school gate',id:'gerbang sekolah',vi:'cổng trường',zh:'校门',ja:'こうもん',ru:'школьные ворота'}};
+ school_gate:{ko:'교문',en:'school gate',id:'gerbang sekolah',vi:'cổng trường',zh:'校门',ja:'がっこうのもん',ru:'школьные ворота'}};
 
 // ---- what Hyeeun's scenes need from the engine (on top of meet.js and the other per-friend files) ----
 // (11/21) the situation pictures are written in the scenes themselves now (new script): the old RP/AN/LATE tables and TODO_PICS are gone

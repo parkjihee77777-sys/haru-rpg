@@ -30,7 +30,7 @@ if(ON&&typeof ask==='function'){const _ask=ask;ask=function(prompt,opts,cb){
  return _ask.call(this,prompt,opts,function(o){
   if(o&&/^[ABCD]$/.test(o.k||'')&&typeof heart==='function'){const _h=heart;let sent=false;
    heart=function(){const r=_h.apply(this,arguments);if(!sent){sent=true;setTimeout(()=>{heart=_h;go()},0)}return r};
-   const go=()=>{try{let lg='';try{lg=UI+'-'+LANG}catch(e){}let md='free';try{if(typeof TESTER!=='undefined'&&TESTER)md='test'}catch(e){}
+   const go=()=>{try{let lg='';try{lg=UI+'-'+LANG}catch(e){}let md='free';try{if(window.LESSON)md='lesson';/* (12/12) 오늘 차시는 시험 모드로 돌지만 실제 수업이다 */else if(typeof TESTER!=='undefined'&&TESTER)md='test'}catch(e){}
     sendChoice({...at,choice:o.k,lang:lg,mode:md})}catch(e){}};
    if(!Object.keys(o.pts||{}).length){heart=_h;go()}}// 점수 없는 보기(D)는 바로
   return cb.apply(this,arguments)})}}

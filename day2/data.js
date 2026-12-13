@@ -1648,7 +1648,7 @@ D2.siwoo={
   ["nar","","손이 파들파들 떨린다."],
   ["siwoo","sad","…움직이면 안 돼… 내 {@cocoon}…"]
  ],
- words:{"cocoon":{"ko":"번데기","en":"cocoon","id":"kepompong","vi":"con nhộng","zh":"蛹","art":"a brown pupa cocoon on a small twig"},"lid":{"ko":"뚜껑","en":"lid","id":"tutup","vi":"cái nắp","zh":"盖子","art":"a round clear plastic lid","card":"뚜껑"}},
+ words:{"cocoon":{"ko":"번데기","en":"chrysalis","id":"kepompong","vi":"con nhộng","zh":"蛹","art":"a brown pupa cocoon on a small twig"},"lid":{"ko":"뚜껑","en":"lid","id":"tutup","vi":"cái nắp","zh":"盖子","art":"a round clear plastic lid","card":"뚜껑"}},
  finds:[
   {"k":"cocoon","goal":"「{x}」 찾기","after":[["siwoo","relieved","…응, {@cocoon}. 살아 있어."],["nar","","시우가 내 빈 컵에 흙을 담아 조심조심 옮긴다."]]},
   {"k":"lid","before":[["siwoo","sad","…흙이 날려… {@lid}가 필요해…"]],"goal":"「{x}」 찾기","after":[["siwoo","smile","…{@lid}. 딱 맞아."]]}

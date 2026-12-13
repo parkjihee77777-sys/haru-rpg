@@ -728,16 +728,28 @@ for(const k of Object.keys(EP_WORDS_HR))CARDS_HAVE.add(k);
 {const _ep=evePart;evePart=function(id){const c=D2CHOICE[id];const out=[];const walk=a=>{for(const s of a||[]){if(Array.isArray(s)){out.push(s);continue}
   const ok=s.only?s.only.includes(c):(+!!FLAGS[s.flag])===s.is;if(ok)walk(s.lines)}};walk(_ep(id));return out}}
 // a particle after a taught word fits the word as shown: {m|는}, {@tray|을} → 「mẹ는」「mom은」「トレーを」… (Korean screen only; other screens use their own wording)
-{const PAIR=[['은','는'],['이','가'],['을','를'],['과','와'],['으로','로'],['이랑','랑'],['이야','야'],['이라고','라고'],['이었','였']];
+{const PAIR=[['은','는'],['이','가'],['을','를'],['과','와'],['으로','로'],['이랑','랑'],['이야','야'],['이라고','라고'],['이었','였'],['이나','나'],['이에요','예요']];
  const jong=c=>{const h=c.charCodeAt(0)-0xAC00;if(h>=0&&h<=11171){const j=h%28;return j?(j===8?'l':'y'):''}
   if(/[ンん]/.test(c))return'y';if(/[぀-ヿ一-鿿]/.test(c))return'';
   const l=c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
   if(/[лl]/.test(l))return'l';if(/[bcdfgjkmnpqstvxzбвгджзкмнпрстфхцчшщ]/.test(l))return'y';return''};
- const josaAny=(w,p)=>{const pr=PAIR.find(x=>x.includes(p));if(!pr)return p;let i=w.length-1;while(i>0&&/[ьъ\s.!?…」』)]/.test(w[i]))i--;const j=jong(w[i]||'');
+ // (12/12 owner: 「영어 발음 끝소리 기준으로」) an English word takes the particle of its last SOUND, not its last letter: a silent e is dropped (table → l, tape → p), ch / sh / th / ph / ck are consonants (bench이, fish를), y and w at the end are vowels (tray가, window가).
+ // A word that ends in r (door, water, teacher) is read without a final consonant, as before: Korea reads these 도어 / 워터 — the owner has not decided this one. Table of all 170 words: 검수/낱말검사_1212.md
+ const enEnd=w=>{let s=(w.match(/[A-Za-z]+(?=[^A-Za-z]*$)/)||[''])[0].toLowerCase();if(s==='tv')return'';if(s.length>2&&/e$/.test(s)&&!/[eiuyo]e$/.test(s))s=s.slice(0,-1);const c=s.slice(-1),b=s.slice(-2,-1);
+  if(c==='l')return'l';if(/[aeiouyrw]/.test(c))return'';if(c==='h')return/[cstp]/.test(b)?'y':'';return'y'};
+ // Chinese, by the same idea (last sound; NOT yet confirmed by the owner): a word whose last syllable ends in -n / -ng takes the particle of a final consonant (门이, 汤을), any other the vowel one (书가). These are the last characters of the taught words that end in -n / -ng.
+ const ZHN='箱伞帘盘本桶板镜蛹管线封门裙盆钟碗圈筒巾片亮栏腕顶绳间汤云床墙心千干章睛阳';
+ const josaAny=(w,p)=>{const pr=PAIR.find(x=>x.includes(p));if(!pr)return p;let i=w.length-1;while(i>0&&/[ьъ\s.!?…」』)]/.test(w[i]))i--;let j=jong(w[i]||'');
+  const L=typeof LANG!=='undefined'?LANG:'';if(L==='en'&&/[A-Za-z]/.test(w[i]||''))j=enEnd(w.slice(0,i+1));else if(L==='zh'&&/[一-鿿]/.test(w[i]||''))j=ZHN.includes(w[i])?'y':'';
+  if(!j&&i>0&&/h/i.test(w[i])&&/[nc]/i.test(w[i-1])&&typeof LANG!=='undefined'&&LANG==='vi')j='y';// (12/12) Vietnamese -nh / -ch end in a consonant sound: sách을, tranh이
   if(pr[0]==='으로')return j&&j!=='l'?'으로':'로';return j?pr[0]:pr[1]};
  const RE=/\{(m|d|w|HC|@\w+)\|([가-힣]+)\}/g;// HC = the hero's home country (11/20: 「{HC|을} 찾았다」 → 러시아를)
- const _tr4=tr;tr=function(s){if(s==null||typeof s!=='string'||s.indexOf('|')<0)return _tr4(s);let t=UI==='ko'?null:_tr4(s);
-  if(t==null||RE.test(t)){RE.lastIndex=0;t=_tr4(s.replace(RE,(a,k,p)=>'{'+k+'}\uE000'+p+'\uE001')).replace(/\uE000([가-힣]+)\uE001/g,(a,p,o,str)=>josaAny(str.slice(Math.max(0,o-4),o),p))}
+ // (12/12) a particle written right after a slot with no bar ({w}을, {d}가, {@snack}은) follows the shown word too. Korean screen only: the other screens look a line up by its source text, so the text itself stays as it is.
+ // Every learned language: English by its last sound (owner, 12/12), Chinese by the same idea (see above), Japanese / Vietnamese / Russian as before.
+ const BARE=/\{(m|d|w|@[a-z_]+)\}(?:(으로|로|이었|였|이나|이에요)|(은|는|을|를|이|가|과|와)(?![가-힣]))/g;
+ const _tr4=tr;tr=function(s){if(typeof s==='string'&&UI==='ko'&&s.indexOf('{')>=0)s=s.replace(BARE,(a,k,p,q)=>'{'+k+'|'+(p||q)+'}');
+  if(s==null||typeof s!=='string'||s.indexOf('|')<0)return _tr4(s);let t=UI==='ko'?null:_tr4(s);
+  if(t==null||RE.test(t)){RE.lastIndex=0;t=_tr4(s.replace(RE,(a,k,p)=>'{'+k+'}\uE000'+p+'\uE001')).replace(/\uE000([가-힣]+)\uE001/g,(a,p,o,str)=>josaAny(str.slice(Math.max(0,o-30),o),p))}
   RE.lastIndex=0;return t}}
 // the rooftop garden (Day 14), drawn for Haram's scenes
 Object.assign(EXTRA_MAPS,{
@@ -759,12 +771,12 @@ for(const id of ['rooftop']){const m=EXTRA_MAPS[id];MAPS[id]={img:m.img,walk:m.w
  const at=(n,sub,step,before)=>{let hit=0;const walk=a=>{for(let i=0;i<a.length;i++){const x=a[i];
    if(Array.isArray(x)&&typeof x[2]==='string'&&x[2].includes(sub)){a.splice(before?i:i+1,0,step);hit++;i++}else if(x&&!Array.isArray(x)&&x.lines)walk(x.lines)}};
   const e=EP.haram[n-1];walk(e.pre||[]);walk(e.post||[]);for(const c of e.choices)walk(c.r||[]);if(!hit)console.warn('haram: no line',n,sub)};
- at(10,'예나가 {@book|을} 탁 덮고 도서관을 나가',kidOff('yena'));            // A: Yena walks out of the library
- at(11,'그때 하은이가 신발장 앞으로 왔다',kidOn('haeun',800,560),true);      // Haeun comes to the shoe lockers later
+ at(10,'예나가 {@book|을} 탁 덮고 도서관을',kidOff('yena'));            // A: Yena walks out of the library
+ at(11,'그때 하은이가 신발장 앞으로',kidOn('haeun',800,560),true);      // Haeun comes to the shoe lockers later
  // 3: Haeun stops me before I reach Haram, so Haram waits at the far end of the hallway and only comes over when a line says she came (11/06 check)
  {const hrNear=()=>({clear:[...kidOff('haram').clear,...kidOn('haram',960,440).clear]});
   at(3,'쉬는 시간이다. 하람이한테 가려고 복도로',kidOff('haram'),true);
-  at(3,'복도 끝에서 하람이가 우리 쪽으로',kidOn('haram',900,260));
+  at(3,'복도 끝에서 하람이가 퀴즈',kidOn('haram',900,260));
   at(3,'그때 하람이가 다가왔다',hrNear());
   at(3,'어느새 하람이가 옆에 와 있었다',hrNear());
   at(3,'바닥에 하람이 퀴즈 {@paper|와}',hrNear(),true);

@@ -834,7 +834,7 @@ window.EP_WORDS_JN={
  flower:{ko:'꽃',en:'flower',id:'bunga',vi:'bông hoa',zh:'花',ja:'はな',ru:'цветок'},
  eye:{ko:'눈',en:'eye',id:'mata',vi:'con mắt',zh:'眼睛',ja:'め',ru:'глаз'},
  grandma:{ko:'할머니',en:'grandma',id:'nenek',vi:'bà',zh:'奶奶',ja:'おばあちゃん',ru:'бабушка'},
- doll:{ko:'인형',en:'doll',id:'boneka',vi:'thú bông',zh:'玩偶',ja:'ぬいぐるみ',ru:'игрушка'},
+ doll:{ko:'인형',en:'stuffed toy',id:'boneka',vi:'thú bông',zh:'玩偶',ja:'ぬいぐるみ',ru:'мягкая игрушка'},
  friend:{ko:'친구',en:'friend',id:'teman',vi:'người bạn',zh:'朋友',ja:'ともだち',ru:'друг'},
  sand:{ko:'모래',en:'sand',id:'pasir',vi:'cát',zh:'沙子',ja:'すな',ru:'песок'},
  tree:{ko:'나무',en:'tree',id:'pohon',vi:'cái cây',zh:'树',ja:'き',ru:'дерево'},

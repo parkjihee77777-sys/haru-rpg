@@ -16,7 +16,7 @@ window.bubbleReview=function(done){
  const fr=document.createElement('iframe');fr.id='bubblegame';fr.title='bubble';fr.allow='autoplay';
  fr.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:950;background:#c8f0e4';
  let fin=false;
- window.BUB_CFG={keys,today,past,muted:!!muted,word:k=>wordOf(k),pic:k=>'../'+cardOf(k),speak:k=>{bbHush();speak(k)},hush:()=>bbHush(),tr:s=>tr(s),
+ window.BUB_CFG={keys,today,past,muted:!!muted,word:k=>wordOf(k),pic:k=>'../'+cardOf(k),speak:k=>{bbHush();speak(k)},hush:()=>bbHush(),tr:s=>tr(s),clash:(a,b)=>typeof rvClash==='function'&&rvClash(a,b),
   done(r){if(fin)return;fin=true;fr.remove();busy=false;
    const missed=new Set((r&&r.missed)||[]),caught=(r&&r.caught)||[];
    RV_AGAIN=[...missed].concat(RV_AGAIN.filter(k=>!missed.has(k)&&!caught.includes(k))).slice(0,8);try{rvStore()}catch(e){}

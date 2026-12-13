@@ -16,7 +16,10 @@ if(typeof saveMid==='function'){const _m=saveMid;saveMid=function(){const r=_m.a
 // people and words a picture can't show clearly stay out
 const RV_SKIP=new Set(['mom','dad','friend','teacher','grandma','name','line','shadow','wall']);
 const rvShuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function rvOk(k){return!!(k&&!RV_SKIP.has(k)&&!Object.values(WORDKEY).includes(k)&&!D2IDS.includes(k)&&LANGS[LANG].words[k]&&cardOf(k))}
+function rvOk(k){return!!(k&&!RV_SKIP.has(k)&&!Object.values(WORDKEY).includes(k)&&!D2IDS.includes(k)&&LANGS[LANG].words[k]&&LANGS.ko.words[k]&&cardOf(k))}// (12/12) only words the game teaches (ja/ru had old words left in their table)
+// (12/12) two words that can't be choices of one question: look-alikes, the same written word, the same sound (ja くも/クモ, はな/はな). Used by this review, the plane game and the bubble game.
+const rvNorm=w=>String(w||'').normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/\s+/g,'');
+function rvClash(a,b){return a!==b&&((typeof lookalike==='function'&&lookalike(a,b))||rvNorm(wordOf(a))===rvNorm(wordOf(b)))}
 function rvWords(){const D=DAY,ks=[...FOUND].filter(rvOk),out=[];const add=k=>{if(k&&rvOk(k)&&!out.includes(k)&&out.length<5)out.push(k)};
  RV_AGAIN.slice(0,2).forEach(add);
  const today=rvShuf(ks.filter(k=>FDAY[k]===D));add(today[0]);add(today[1]);
@@ -24,9 +27,9 @@ function rvWords(){const D=DAY,ks=[...FOUND].filter(rvOk),out=[];const add=k=>{i
  for(const k of today.concat(rvShuf([...TODAY]),ks.slice().sort((a,b)=>(FDAY[b]||0)-(FDAY[a]||0))))add(k);
  return rvShuf(out)}
 // 3 others: learned words first, never a look-alike, never the same picture or the same written word
-function rvOthers(k){const seen=new Set([cardOf(k)]),sw=new Set([wordOf(k)]),out=[];
- const ok=q=>q!==k&&rvOk(q)&&!(typeof lookalike==='function'&&lookalike(q,k))&&!seen.has(cardOf(q))&&!sw.has(wordOf(q));
- for(const q of rvShuf([...FOUND]).concat(rvShuf([...CARDS_HAVE])))if(out.length<3&&ok(q)){out.push(q);seen.add(cardOf(q));sw.add(wordOf(q))}
+function rvOthers(k){const seen=new Set([cardOf(k)]),sw=new Set([rvNorm(wordOf(k))]),out=[];
+ const ok=q=>q!==k&&rvOk(q)&&!rvClash(q,k)&&!seen.has(cardOf(q))&&!sw.has(rvNorm(wordOf(q)));
+ for(const q of rvShuf([...FOUND]).concat(rvShuf([...CARDS_HAVE])))if(out.length<3&&ok(q)){out.push(q);seen.add(cardOf(q));sw.add(rvNorm(wordOf(q)))}
  return out}
 {const st=document.createElement('style');st.textContent=`
 #mcard.rvcard{padding:14px 14px 18px}
@@ -35,6 +38,7 @@ function rvOthers(k){const seen=new Set([cardOf(k)]),sw=new Set([wordOf(k)]),out
 .rvq .spk{font-size:34px;padding:10px 26px;border-color:var(--mint);box-shadow:0 4px 0 #3f9a7c}
 .rvq img{width:min(200px,52vw);border-radius:18px;border:4px solid var(--line);display:block}
 .rvg{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:340px;margin:0 auto}
+@media (max-height:480px) and (orientation:landscape){.rvg{grid-template-columns:repeat(4,1fr);max-width:560px}.rvq{min-height:0;margin:0 0 8px}.rvq img{width:96px}.rvtop{margin:0 0 6px}}/* (12/12) a phone held sideways: the four choices in one row, so none is below the screen */
 .rvg button{font:inherit;background:#fff;border:4px solid var(--line);border-radius:18px;box-shadow:0 5px 0 var(--line);padding:6px;cursor:pointer;color:var(--ink)}
 .rvg button img{width:100%;display:block;border-radius:12px;aspect-ratio:1;object-fit:cover}
 .rvg.w button{font-weight:800;font-size:21px;padding:14px 6px;min-height:64px;word-break:keep-all;overflow-wrap:anywhere}

@@ -30,7 +30,7 @@ const JA_RU={
  stairs:['かいだん','лестница'],clock:['とけい','часы'],hand:['て','рука'],bowl:['おわん','миска'],glue:['のり','клей'],water:['みず','вода'],window:['まど','окно'],
  // Hangyeol's scenes
  name_tag:['なふだ','бейдж'],line:['れつ','очередь'],hat:['ぼうし','кепка'],rice_cake:['もち','рисовый пирожок'],mask:['おめん','маска'],
- sticker:['シール','наклейка'],hair_tie:['ヘアゴム','резинка'],magnet:['じしゃく','магнит'],spoon:['スプーン','ложка'],poster:['ポスター','плакат'],
+ sticker:['シール','наклейка'],hair_tie:['ヘアゴム','резинка для волос'],magnet:['じしゃく','магнит'],spoon:['スプーン','ложка'],poster:['ポスター','плакат'],
  // Siwoo's scenes (ep_siwoo.js)
  ruler:['じょうぎ','линейка'],bean:['まめ','фасоль'],butterfly:['ちょうちょ','бабочка'],calendar:['カレンダー','календарь'],hourglass:['すなどけい','песочные часы'],
  mirror:['かがみ','зеркало'],map:['ちず','карта'],recorder:['リコーダー','блокфлейта'],card:['カード','карточка'],
@@ -39,7 +39,7 @@ const JA_RU={
  tape_measure:['メジャー','рулетка'],pen:['ボールペン','ручка'],wrist:['てくび','запястье'],roof:['やね','крыша'],foot:['あし','нога'],
  jump_rope:['なわとび','скакалка'],finger:['ゆび','палец'],knee:['ひざ','колено'],
  // Hyeeun's scenes (ep_hyeeun.js)
- glove:['てぶくろ','перчатка'],key:['かぎ','ключ'],gym_clothes:['たいそうふく','спортивная форма'],toilet:['トイレ','туалет'],soup:['スープ','суп'],school_gate:['こうもん','школьные ворота'],
+ glove:['てぶくろ','перчатка'],key:['かぎ','ключ'],gym_clothes:['たいそうふく','спортивная форма'],toilet:['トイレ','туалет'],soup:['スープ','суп'],school_gate:['がっこうのもん','школьные ворота'],
  // Junho's scenes (ep_junho.js)
  sock:['くつした','носок'],ankle:['あしくび','лодыжка'],goal:['ゴール','ворота'],bed:['ベッド','кровать'],towel:['タオル','полотенце'],wall:['かべ','стена'],vest:['ビブス','манишка'],band_aid:['ばんそうこう','пластырь'],
  // Haneul's scenes (ep_haneul.js); drawer and paintbrush are listed above
@@ -47,9 +47,9 @@ const JA_RU={
  // Yuna's scenes (ep_yuna.js); textbook is listed above
  swing:['ブランコ','качели'],drawing_paper:['がようし','альбомный лист'],tangerine:['みかん','мандарин'],indoor_shoes:['うわばき','сменная обувь'],
  // Haeun's scenes (ep_haeun.js); textbook and indoor_shoes are listed above
- snack:['おかし','печенье'],toothbrush:['はブラシ','зубная щётка'],stone:['いし','камешек'],forehead:['おでこ','лоб'],blanket:['もうふ','плед'],nose:['はな','нос'],notice_book:['れんらくちょう','дневник'],clothes:['ふく','одежда'],gift:['プレゼント','подарок'],banana:['バナナ','банан'],
+ snack:['おかし','лакомство'],toothbrush:['はブラシ','зубная щётка'],stone:['いし','камешек'],forehead:['おでこ','лоб'],blanket:['もうふ','плед'],nose:['はな','нос'],notice_book:['れんらくちょう','дневник'],clothes:['ふく','одежда'],gift:['プレゼント','подарок'],banana:['バナナ','банан'],
  // Jihoon's scenes (ep_jihoon.js)
- shadow:['かげ','тень'],phone:['スマホ','телефон'],camera:['カメラ','фотоаппарат'],flower:['はな','цветок'],eye:['め','глаз'],grandma:['おばあちゃん','бабушка'],doll:['ぬいぐるみ','игрушка'],friend:['ともだち','друг'],sand:['すな','песок'],tree:['き','дерево'],name:['なまえ','имя'],spider:['クモ','паук'],teacher:['せんせい','учительница'],sun:['たいよう','солнце']
+ shadow:['かげ','тень'],phone:['スマホ','телефон'],camera:['カメラ','фотоаппарат'],flower:['はな','цветок'],eye:['め','глаз'],grandma:['おばあちゃん','бабушка'],doll:['ぬいぐるみ','мягкая игрушка'],friend:['ともだち','друг'],sand:['すな','песок'],tree:['き','дерево'],name:['なまえ','имя'],spider:['クモ','паук'],teacher:['せんせい','учительница'],sun:['たいよう','солнце']
 };
 {for(const[k,[ja,ru]]of Object.entries(JA_RU)){LANGS.ja.words[k]=ja;LANGS.ru.words[k]=ru;const w=typeof D2WORDS!=='undefined'&&D2WORDS[k];if(w){w.ja=ja;w.ru=ru}}
- const miss=Object.keys(LANGS.ko.words).concat(Object.keys(LANGS.en.words)).filter(k=>!JA_RU[k]);if(miss.length)console.warn('ja/ru words missing:',[...new Set(miss)])}
+ const miss=Object.keys(LANGS.ko.words).concat(Object.keys(LANGS.en.words)).filter(k=>!JA_RU[k]&&!(LANGS.ja.words[k]&&LANGS.ru.words[k]));/* (12/12) a word whose own file gives ja/ru is not missing */if(miss.length)console.warn('ja/ru words missing:',[...new Set(miss)])}

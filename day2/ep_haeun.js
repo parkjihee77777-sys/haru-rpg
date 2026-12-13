@@ -1727,8 +1727,8 @@ HEROPIC.add('haeun_04d');// Haeun ties the hero's own shoelace: the hero's foot 
 // the new words in Haeun's scenes (trash_can, bread, clock, school_gate, blackboard, tray, coin, door, cup, pcase, note, tissue, paper, bag, chair are already in the game)
 window.EP_WORDS_HA={
  textbook:{ko:'교과서',en:'textbook',id:'buku pelajaran',vi:'sách giáo khoa',zh:'课本',ja:'きょうかしょ',ru:'учебник'},
- snack:{ko:'과자',en:'snack',id:'camilan',vi:'bánh kẹo',zh:'饼干',ja:'おかし',ru:'печенье'},
- indoor_shoes:{ko:'실내화',en:'indoor shoes',id:'sepatu dalam',vi:'dép đi trong lớp',zh:'室内鞋',ja:'うわばき',ru:'сменная обувь'},
+ snack:{ko:'과자',en:'snack',id:'camilan',vi:'bánh kẹo',zh:'零食',ja:'おかし',ru:'лакомство'},
+ indoor_shoes:{ko:'실내화',en:'indoor shoes',id:'sepatu dalam ruangan',vi:'dép đi trong nhà',zh:'室内鞋',ja:'うわばき',ru:'сменная обувь'},
  toothbrush:{ko:'칫솔',en:'toothbrush',id:'sikat gigi',vi:'bàn chải đánh răng',zh:'牙刷',ja:'はブラシ',ru:'зубная щётка'},
  stone:{ko:'돌',en:'stone',id:'batu',vi:'hòn đá',zh:'石子',ja:'いし',ru:'камешек'},
  forehead:{ko:'이마',en:'forehead',id:'dahi',vi:'cái trán',zh:'额头',ja:'おでこ',ru:'лоб'},

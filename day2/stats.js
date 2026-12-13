@@ -2,9 +2,9 @@
 // (12/08 owner) sent to both places for a while to compare numbers; drop the noveltoeic line once they match
 // sends only a random device id, the source, the chosen language and the day reached. Tester devices and robots are not counted.
 {
-const URLS=['https://admin.cloudladder.co.kr/api/haru','https://www.noveltoeic.com/api/haru'];
+const URLS=['https://admin.cloudladder.co.kr/api/haru'];// (12/12 owner) noveltoeic.com 으로 보내던 줄은 뺐다
 // (11/10 owner) tester-mode visits count too (institutions may have the test link), marked 「- 테스트판」; only the owner's own devices (?me=1, remembered; ?me=0 undoes) are left out
-let off=false,tester=false;try{const q=new URLSearchParams(location.search).get('me');if(q==='1')localStorage.setItem('haru_me','1');if(q==='0')localStorage.removeItem('haru_me');off=localStorage.getItem('haru_me')==='1';tester=localStorage.getItem('haru_test')==='1'}catch(e){}
+let off=false,tester=false;try{const q=new URLSearchParams(location.search).get('me');if(q==='1')localStorage.setItem('haru_me','1');if(q==='0')localStorage.removeItem('haru_me');off=localStorage.getItem('haru_me')==='1';tester=localStorage.getItem('haru_test')==='1'&&!window.LESSON/* (12/12) 오늘 차시(수업)는 테스트판으로 세지 않는다 */}catch(e){}
 if(navigator.webdriver||/^(localhost|127\.)/.test(location.hostname)&&!/stattest=1/.test(location.search))off=true;
 let vid='';try{vid=localStorage.getItem('haru_vid')||'';if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('haru_vid',vid)}}catch(e){vid='x'+Math.random().toString(36).slice(2)}
 // (11/11 owner) some mail programs re-encode a Korean ?from= tag in the old Korean code (EUC-KR), which URLSearchParams turns into garbage (「ٹȭ」 = 외대다문화):

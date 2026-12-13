@@ -169,6 +169,7 @@ d2Talk=function(id){const e=epNext(id,EPIDX[id]);
   for(const[f,v]of Object.entries(e.flag||{}))FLAGS[f]=!!v[o.k];
   if(e.vote)FLAGS[id+'_vote']=1;else MEET[id]=(MEET[id]||0)+1;TODAYEP[id]=e;
   const r=o.r||[],thenPost=()=>runSteps(e.post,o.k,()=>{Object.entries(o.pts||{}).forEach(([p,n])=>heart(p,n));PICKS.push(id);TALKED.add(id);tidyPeople();SCENE_IDS=null;SCENE_EP=null;GOWITH=null;if(typeof bagRefresh==='function')bagRefresh();
+   if(typeof saveMid==='function')saveMid('class');// (12/12 owner) 만남이 끝나는 바로 그때 저장(전에는 수업으로 넘어갈 때라, 그 사이에 창을 닫으면 방금 만남이 안 남았다). 넘어갈 때의 저장과 같은 내용이다
    setTimeout(()=>lessons(PICKS.length>=needToday()?'pm':'am'),500)});
   // a reaction with showPic functions in it (Siwoo) still plays as plain lines; one with {pic}/{lay}/{only} steps plays through runSteps
   if(r.some(x=>typeof x==='function'))say(r,thenPost);else runSteps(r,o.k,thenPost)});
@@ -204,7 +205,7 @@ end2=function(){const n=DAY,next=n+1,hasNext=dayHasContent(next);DAY=hasNext?nex
  const m=document.getElementById('modal'),c=document.getElementById('mcard');const hs=Object.entries(HEART).map(([i,nn])=>`${nm(i)} ♥${nn}`).join(' · ')||tr('아직 없음');
  const ws=[...TODAY].filter(k=>cardOf(k));const D=(t,x)=>tr(t).replace('{n}',x);
  c.innerHTML=`<h2>${D('{n}일차 끝!',n)}</h2><p>${tr('오늘 배운 낱말')}</p><div class="pick dayend">${ws.map(k=>`<button onclick="speak('${k}')"><img src="${cardOf(k)}" alt=""><span class="word" style="display:block;margin:6px 0 0">${wordOf(k)} 🔊</span></button>`).join('')}</div>${hasNext?`<button class="big" id="gonext">${D('{n}일차 시작',next)}</button> `:`<p style="color:#8a7a6a">${D('{n}일차는 준비 중이에요.',next)}</p>`}<button class="big" id="re2">${D('{n}일차 다시 하기',n)}</button> <button class="big" id="re">${tr('처음부터 다시')}</button>`;
- m.classList.add('on');document.getElementById('re').onclick=()=>{try{localStorage.removeItem('haru_save')}catch(e){}location.href=location.pathname};
+ m.classList.add('on');document.getElementById('re').onclick=()=>{try{localStorage.removeItem('haru_save')}catch(e){}try{sessionStorage.setItem('haru_class_keep','1')}catch(e){}/* (12/12) 게임이 스스로 다시 여는 것: 반 자리를 잇는다(classroom.js) */location.href=location.pathname+location.search/* (12/12) 반 주소(?c=)가 떨어지지 않게 */};
  document.getElementById('re2').onclick=()=>{for(const k in HEART)delete HEART[k];Object.assign(HEART,DAYHEART[n]||HEART_D1||{});startDay(n)};
  if(hasNext){DAYHEART[next]={...HEART};delete DAYMEET[next];document.getElementById('gonext').onclick=()=>startDay(next)}};
 // a scene that walks on to another place ({go}) brings its friend along; ep.goAlone = {map:[choices]} when the hero goes there alone

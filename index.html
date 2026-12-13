@@ -119,14 +119,14 @@ body,button{word-break:keep-all;overflow-wrap:break-word}
 <div id="fader"></div>
 <script>
 // same address, newest version: if the page this phone has kept is older than the one online, fetch the new one and reopen
-const BUILD='1209221017';
+const BUILD='1213210800';
 try{fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&sessionStorage.getItem('upd')!==m[1]){sessionStorage.setItem('upd',m[1]);fetch(location.pathname,{cache:'reload'}).then(()=>location.reload())}}).catch(()=>{})}catch(e){}
 </script>
-<script src="i18n.js?v=1209221017"></script>
-<script src="i18n_prologue_v2.js?v=1209221017"></script>
-<script src="day2/i18n_engine.js?v=1209221017"></script>
-<script src="day2/data.js?v=1209221017"></script>
-<script src="day3/data.js?v=1209221017"></script>
+<script src="i18n.js?v=1212214900"></script>
+<script src="i18n_prologue_v2.js?v=1212214900"></script>
+<script src="day2/i18n_engine.js?v=1212214900"></script>
+<script src="day2/data.js?v=1212214900"></script>
+<script src="day3/data.js?v=1212214900"></script>
 <script>
 // ---------- data ----------
 const MW=1672,MH=941,KID=180;
@@ -231,7 +231,7 @@ const ROW={down:0,left:1,right:2,up:3};
 // set right on top of the map's own chair back (top = chair-back top on the map), so the chair is the classroom's own chair.
 const SEAT_H=237,SEAT_CUT=.45,SEAT_TALL={youngmin:1.16};// (12/09) 앉아도 영민이가 제일 커 보이게
 // (11/14 owner 「의자가 2개로 보여」) each seat/<id>.png has its own chair at a different height: cut each kid right at the top of their own chair back, so none of the sprite's chair shows over the classroom's chair
-const SEAT_CUTS={doyeon:.418,haeun:.45,haneul:.415,hangyeol:.465,haram:.447,hero_f:.436,hero_m:.447,jiho:.473,jihoon:.426,jinwoo:.429,junho:.465,minho:.444,seah:.444,siwoo:.413,sua:.452,yena:.444,youngmin:.418,yuna:.481};
+const SEAT_CUTS={doyeon:.418,haeun:.437,haneul:.415,hangyeol:.465,haram:.447,hero_f:.436,hero_m:.447,jiho:.473,jihoon:.426,jinwoo:.429,junho:.465,minho:.444,seah:.444,siwoo:.413,sua:.452,yena:.444,youngmin:.418,yuna:.481};
 // classroom chairs (class/class2 maps): chair-back top → chair centres. A kid seen from behind snaps to the nearest chair and sits IN it
 // (head and shoulders above the chair back), not hanging below it (owner 11/07: 「앉아있는 뒷모습이 의자랑 안 맞아」)
 const CLASS_CHAIRS={333:[375,490,775,890,1185,1295],448:[345,460,765,890,1205,1320],572:[300,420,755,890,1230,1360],715:[250,385,745,895,1260,1400]},SEAT_UP=65;
@@ -240,7 +240,7 @@ function seatSprite(id,x,s){const el=document.createElement('div');el.className=
  const o={id,el,x,y:s.top+4,w:0,h:0,seat:true};// .sp is drawn from its bottom centre (translate -50%,-100%): x = chair centre, y = chair-back top
  const H=(s.h||SEAT_H)*(SEAT_TALL[id]||1);// s.h: a smaller kid for chairs drawn smaller than the classroom's (the cafeteria)
  const src=s.front?`sit/${id}.png`:`seat/${id}.png`,cut=s.front?(s.cut||.6):(SEAT_CUTS[id]||SEAT_CUT);// s.front: sitting on the far side of a table, facing us (sit/<id>.png, the table hides the rest)
- const im=new Image();im.onload=()=>{const k=H/im.height,w=im.width*k;o.w=w;o.h=cut*H;if(snap){const c=x,T=window._seatTaken||(window._seatTaken=new Set()),free=CLASS_CHAIRS[s.top].filter(q=>!T.has(s.top+':'+q)),cs=free.length?free:CLASS_CHAIRS[s.top],n=cs.reduce((p,q)=>Math.abs(q-c)<Math.abs(p-c)?q:p);T.add(s.top+':'+n);x=n;o.x=x}/* one kid per chair: the nearest FREE chair (11/07: two kids on one chair) */el.style.cssText+=`;width:${w}px;height:${o.h}px;left:${x}px;top:${s.front?o.y:o.y-3}px;z-index:${Math.round(o.y)};background:url(${src}) 0 0/${w}px ${H}px no-repeat`};im.src=src;return o}
+ const im=new Image();im.onload=()=>{const k=H/im.height,w=im.width*k;o.w=w;o.h=cut*H;if(snap){const c=x,T=window._seatTaken||(window._seatTaken=new Set()),free=CLASS_CHAIRS[s.top].filter(q=>!T.has(s.top+':'+q)),cs=free.length?free:CLASS_CHAIRS[s.top],n=cs.reduce((p,q)=>Math.abs(q-c)<Math.abs(p-c)?q:p);T.add(s.top+':'+n);x=n;o.x=x;const R=Object.keys(CLASS_CHAIRS).map(Number).sort((a,b)=>a-b),i=R.indexOf(s.top);if(i>0){const u=CLASS_CHAIRS[R[i-1]].reduce((p,q)=>Math.abs(q-n)<Math.abs(p-n)?q:p);x=n+(u-n)*.45}}/* (12/09 「하은이 뒤에 의자 등받이가 2개」) 앞줄 빈 의자 등받이가 머리 옆으로 삐져나와 등받이가 두 개로 보이지 않게, 머리를 앞줄 의자 쪽으로 조금 옮겨 가린다 *//* one kid per chair: the nearest FREE chair (11/07: two kids on one chair) */el.style.cssText+=`;width:${w}px;height:${o.h}px;left:${x}px;top:${s.front?o.y:o.y-3}px;z-index:${Math.round(o.y)};background:url(${src}) 0 0/${w}px ${H}px no-repeat`};im.src=src;return o}
 // no backpacks inside school (owner 11/07: 「등하교길 아니면 애들이 가방을 메고 있을 필요가 없지 않아?」): walk/<id>_nobag.png on every map
 // except the way in and out (gate, home); a kid whose no-bag sheet is not drawn yet keeps the old one. Add ids to NOBAG as sheets are drawn.
 const NOBAG=new Set(['hero_f','hero_m','minho','sua','yuna','junho','haeun','jihoon','yena','haram','haneul','youngmin','seah','hangyeol','jiho','siwoo']),BAG_MAPS=/^(gate|home|route)/;
@@ -315,9 +315,11 @@ function approach(n){if(n.seat){for(const dx of [125,-125,160,-160]){const tx=n.
 const keys={};addEventListener('keydown',e=>{keys[e.key]=1;pan=null;if(me)me.path=null;if((e.key==='Enter'||e.key===' ')&&talkOn)advance()});addEventListener('keyup',e=>keys[e.key]=0);
 // ---------- loop ----------
 let last=performance.now();
-function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(me&&(!busy||me.auto)){let dx=0,dy=0;if(keys.ArrowLeft)dx--;if(keys.ArrowRight)dx++;if(keys.ArrowUp)dy--;if(keys.ArrowDown)dy++;
-  if(!dx&&!dy&&me.path&&me.path.length){const[tx,ty]=me.path[0],ex=tx-me.x,ey=ty-me.y,d=Math.hypot(ex,ey);if(d<6){me.path.shift();if(!me.path.length){me.path=null;const cb=me.onArrive;me.onArrive=null;me.frame=0;draw(me);cb&&cb()}}else{dx=ex/d;dy=ey/d}}
-  if(dx||dy){const l=Math.hypot(dx,dy),sp=300*dt,nx=me.x+dx/l*sp,ny=me.y+dy/l*sp;if(walkable(nx,ny)||!walkable(me.x,me.y)){me.x=nx;me.y=ny}else if(walkable(nx,me.y))me.x=nx;else if(walkable(me.x,ny))me.y=ny;
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(me&&(!busy||me.auto)){let dx=0,dy=0,wp=null;if(keys.ArrowLeft)dx--;if(keys.ArrowRight)dx++;if(keys.ArrowUp)dy--;if(keys.ArrowDown)dy++;
+  if(!dx&&!dy&&me.path&&me.path.length){const[tx,ty]=me.path[0],ex=tx-me.x,ey=ty-me.y,d=Math.hypot(ex,ey);if(d<6){me.path.shift();if(!me.path.length){me.path=null;const cb=me.onArrive;me.onArrive=null;me.frame=0;draw(me);cb&&cb()}}else{dx=ex/d;dy=ey/d;wp=me.path[0]}}
+  if(dx||dy){const l=Math.hypot(dx,dy),sp=300*dt,nx=me.x+dx/l*sp,ny=me.y+dy/l*sp,ox=me.x,oy=me.y;if(walkable(nx,ny)||!walkable(me.x,me.y)){me.x=nx;me.y=ny}else if(walkable(nx,me.y))me.x=nx;else if(walkable(me.x,ny))me.y=ny;
+   // (12/12) on a found path the next point is a spot known to be walkable: when the step above gets the hero no nearer to it (standing a hair outside an edge the path runs along, or at a corner the path cuts), the hero walks straight to that point instead of marching on the spot
+   if(wp&&Math.hypot(wp[0]-ox,wp[1]-oy)-Math.hypot(wp[0]-me.x,wp[1]-me.y)<sp*.25){me.x=nx;me.y=ny}
    me.dir=Math.abs(dx)>Math.abs(dy)?(dx<0?'left':'right'):(dy<0?'up':'down');me.t+=dt;me.frame=[1,0,2,0][Math.floor(me.t*8)%4]}else{if(!me.path)me.frame=0;me.t=0}
   draw(me);follow()}
  placeHint();if(now-hideT>120){hideT=now;clearUI();hideMarks()}requestAnimationFrame(loop)}
@@ -396,11 +398,12 @@ function clearUI(){if(!me||!MAP||drag||touring)return;
  // the goal still covers something here (the map can't slide further): it moves to the first free spot (top or bottom; middle, left or right), staying put while its spot is free
  if(best||!g.textContent)return;const gr=g.getBoundingClientRect();if(!gr.width)return;const t=document.getElementById('talk'),tr2=t.classList.contains('on')?t.getBoundingClientRect():null,gw=gr.width,gh=gr.height;
  const topY=goalTopR?goalTopR.top:10,VH=window.visualViewport?visualViewport.height+visualViewport.offsetTop:H,botY=Math.min((tr2?tr2.top:H)-14,VH-72)-gh/* the goal card moved to the bottom stays above the phone browser's bar (blackboard finds: the card sat under it, 11/05) */,m=Math.min(60,(W-gw)/2);
- const at={tc:[(W-gw)/2,topY],bc:[(W-gw)/2,botY],tl:[m,topY],tr:[W-m-gw,topY],bl:[m,botY],br:[W-m-gw,botY]};
+ /* (12/12) in the top corners the bar stays clear of the 🎵 and 📒 buttons when it shares their row (it ran under the 📒 button on a wide screen) */const sideOf=id=>{const e=document.getElementById(id);if(!e||getComputedStyle(e).display==='none')return null;const q=e.getBoundingClientRect();return q.height&&q.bottom>topY&&q.top<topY+gh?q:null},mq=sideOf('mute'),bq=sideOf('bag'),mL=Math.max(m,mq?mq.right+10:0),mR=Math.max(m,bq?W-bq.left+10:0);
+ const at={tc:[(W-gw)/2,topY],bc:[(W-gw)/2,botY],tl:[mL,topY],tr:[W-mR-gw,topY],bl:[m,botY],br:[W-m-gw,botY]};
  const others=R.filter(r=>!(r.left===gr.left&&r.top===gr.top));const n=k=>{const[x,y]=at[k],r={left:x,right:x+gw,top:y,bottom:y+gh};return cov(0,[r]).n*10+(others.some(o=>o.left<r.right&&o.right>r.left&&o.top<r.bottom&&o.bottom>r.top)?5:0)};
  const cur=g.dataset.pos||'tc';let pick=cur,pn=n(cur);if(pn)for(const k of ['tc','bc','tl','tr','bl','br']){const v=n(k);if(v<pn){pn=v;pick=k}}
  // (12/09) a moved bar is placed again every time: its text can get longer after the move, and the old left edge pushed it off the right of the screen. Right-hand spots hang from the right edge, the bottom-middle spot stays centred
- if(pick!==cur)g.dataset.pos=pick;if(pick==='tc'){if(pick!==cur){g.style.cssText='';g.classList.remove('low')}}else{const z=(document.documentElement.classList.contains('pc')&&window.PCZ)||1,y=at[pick][1]/z,css=(pick==='bc'?'':pick[1]==='l'?`left:${m/z}px;transform:none;`:`left:auto;right:${m/z}px;transform:none;`)+`top:${y}px!important;bottom:auto`;g.classList.add('low');if(g.dataset.css!==css||!g.style.top){g.dataset.css=css;g.style.cssText=css}}}
+ if(pick!==cur)g.dataset.pos=pick;if(pick==='tc'){if(pick!==cur){g.style.cssText='';g.classList.remove('low')}}else{const z=(document.documentElement.classList.contains('pc')&&window.PCZ)||1,y=at[pick][1]/z,mm=pick[0]==='t'?(pick[1]==='l'?mL:mR):m,css=(pick==='bc'?'':pick[1]==='l'?`left:${mm/z}px;transform:none;`:`left:auto;right:${mm/z}px;transform:none;`)+`top:${y}px!important;bottom:auto`;g.classList.add('low');if(g.dataset.css!==css||!g.style.top){g.dataset.css=css;g.style.cssText=css}}}
 function tagAll(){gauges();world.querySelectorAll('.tag').forEach(t=>t.remove());for(const n of npcs){const k=WORDKEY[n.id];if(k&&FOUND.has(k)&&n.h){const t=document.createElement('div');t.className='tag';t.textContent=wordOf(k);t.style.left=n.x+'px';t.style.top=(n.y-n.h-8)+'px';world.appendChild(t)}}soundMarks()}
 function showBag(){const ks=['notebook'].filter(k=>FOUND.has(k));const b=document.getElementById('bag');if(!ks.length){b.style.display='none';return}b.style.display='block';b.textContent='📒 '+ks.map(wordOf).join(' · ')}
 function buzz(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=180;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.36)}catch(e){}}
@@ -576,7 +579,10 @@ function start(){const m=document.getElementById('modal'),c=document.getElementB
  const btn=(md,i)=>{const learnKo=md.learn==='ko',l=LANGS[learnKo?md.ui:md.learn],H=!learnKo&&typeof HERO_HOME!=='undefined'&&HERO_HOME[md.learn];return `<button data-i="${i}" class="${md.ui+'-'+md.learn===last?'on':''}"><b>${learnKo?l.learnKo:l.name}</b></button>`};/* (11/14 owner) no flags, just the language name */
  c.classList.add('lcard');
  c.innerHTML=`<h2>전학생 반장되기</h2><p class="sub">어떤 말을 쓰는 전학생이 되어 볼까요?</p>${MODES.some(md=>md.ui!=='ko')?`<div class="lgroup">Learn Korean · 한국어 배우기</div><div class="langs">${MODES.map((md,i)=>md.ui!=='ko'?btn(md,i):'').join('')}</div>`:''}<div class="lgroup">그 친구가 되어 그 친구의 말 배우기</div><div class="langs">${MODES.map((md,i)=>md.ui==='ko'?btn(md,i):'').join('')}</div>`;
- m.classList.add('on');c.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{const md=MODES[+b.dataset.i];UI=md.ui;LANG=md.learn;W=LANGS[LANG].words.notebook;document.documentElement.lang=UI;try{localStorage.setItem('mode',UI+'-'+LANG)}catch(e){}chime();c.classList.remove('lcard');if(UI==='ko')pickHero();else{c.innerHTML='<p>…</p>';loadI18n().then(pickHero)}})}
+ m.classList.add('on');
+ // (12/12 owner) opened from another window (animal picker, continue card): a x button goes back there
+ if(window.LANG_BACK){const f=window.LANG_BACK;window.LANG_BACK=null;c.style.position='relative';const x=document.createElement('button');x.setAttribute('aria-label','닫기');x.textContent='×';x.style.cssText='position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:2px solid #3d3a33;background:#fff;color:#3d3a33;font-size:24px;line-height:1;padding:0;cursor:pointer';c.appendChild(x);x.onclick=()=>{c.classList.remove('lcard');f()}}
+ c.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{const md=MODES[+b.dataset.i];UI=md.ui;LANG=md.learn;W=LANGS[LANG].words.notebook;document.documentElement.lang=UI;try{localStorage.setItem('mode',UI+'-'+LANG)}catch(e){}chime();c.classList.remove('lcard');if(UI==='ko')pickHero();else{c.innerHTML='<p>…</p>';loadI18n().then(pickHero)}})}
 // under each face: who you will be (Korean screen: the home name, 「하오란 · 중국에서 온 전학생」)
 function heroName(g){const H=typeof HERO_HOME!=='undefined'&&HERO_HOME[UI==='ko'?LANG:UI];if(!H)return'';const ko=UI==='ko',h=ko?H.ko:H.ui;if(!h)return'';
  return `<span class="word" style="display:block;margin:6px 0 0">${h[2][g]}</span>${ko?`<small style="display:block;color:#9a8a78;font-size:12px">${h[0]}에서 온 전학생</small>`:''}`}
@@ -584,39 +590,42 @@ function pickHero(){const m=document.getElementById('modal'),c=document.getEleme
  c.innerHTML=`<h2>${tr('전학생 반장되기')}</h2><p>${tr('한국말이 아직 서툰 전학생,<br>반장 선거에 나가다.')}</p><p style="margin-top:14px">${tr('누구로 할까요?')}</p>${(()=>{const s=loadSave();return s&&s.day>=2&&s.mode===UI+'-'+LANG?`<p><button class="big" id="cont">${tr('{n}일차부터 이어 하기').replace('{n}',s.day)}</button></p>`:''})()}<div class="pick heroes"><button data-h="hero_f"><img src="faces/hero_f_smile.jpg" alt="여자 주인공">${heroName(1)}</button><button data-h="hero_m"><img src="faces/hero_m_smile.jpg" alt="남자 주인공">${heroName(0)}</button></div>`;
  m.classList.add('on');{const cb=document.getElementById('cont');if(cb)cb.onclick=()=>{const s=loadSave();HERO=s.hero;Object.assign(HEART,s.heart||{});(s.found||[]).forEach(k=>FOUND.add(k));HEART_D1={...HEART};chime();(typeof contGame==='function'?contGame(s):startDay(Math.min(s.day,Object.keys(window.D3||{}).length?3:2)))}}c.querySelectorAll('.pick button').forEach(b=>b.onclick=()=>{HERO=b.dataset.h;m.classList.remove('on');chime();bgm('day');load('home_am');say([['nar','','이사 온 다음 날 아침. 아직 풀지 못한 상자들이 쌓여 있다.'],['think','sad','(오늘부터 새 학교야. 여기 말도 아직 서툰데…….)'],['think','smile','({m}한테 인사하고 학교 가야지.)']],morning)})}
 </script>
-<script src="day2/engine.js?v=1209221017"></script>
-<script src="day2/ep_minho.js?v=1209221017"></script>
-<script src="day2/meet.js?v=1209221017"></script>
-<script src="day2/ep_sua.js?v=1209221017"></script>
-<script src="day2/ep_hangyeol.js?v=1209221017"></script>
-<script src="day2/ep_siwoo.js?v=1209221017"></script>
-<script src="day2/ep_haram.js?v=1209221017"></script>
-<script src="day2/ep_jiho.js?v=1209221017"></script>
-<script src="day2/ep_hyeeun.js?v=1209221017"></script>
-<script src="day2/ep_haneul.js?v=1209221017"></script>
-<script src="day2/ep_junho.js?v=1209221017"></script>
-<script src="day2/ep_yuna.js?v=1209221017"></script>
-<script src="day2/ep_yena.js?v=1209221017"></script>
-<script src="day2/ep_haeun.js?v=1209221017"></script>
-<script src="day2/ep_youngmin.js?v=1209221017"></script>
-<script src="day2/ep_seah.js?v=1209221017"></script>
-<script src="day2/ep_jihoon.js?v=1209221017"></script>
-<script src="words_ja_ru.js?v=1209221017"></script>
-<script src="day2/mybag.js?v=1209221017"></script>
-<script src="day2/wordpics.js?v=1209221017"></script>
-<script src="day2/spots.js?v=1209221017"></script>
-<script src="day2/textfit.js?v=1209221017"></script>
-<script src="day2/tester.js?v=1209221017"></script>
-<script src="day2/ux.js?v=1209221017"></script>
-<script src="day2/tapword.js?v=1209221017"></script>
-<script src="day2/review.js?v=1209221017"></script>
-<script src="day2/plane.js?v=1209221017"></script>
-<script src="day2/bubble.js?v=1209221017"></script>
-<script src="day2/ep_ending.js?v=1209221017"></script>
-<script src="day2/ending.js?v=1209221017"></script>
-<script src="day2/stats.js?v=1209221017"></script>
-<script src="day2/research.js?v=1209221017"></script>
-<script src="day2/pc.js?v=1209221017"></script>
+<script src="day2/engine.js?v=1212214900"></script>
+<script src="day2/ep_minho.js?v=1213210800"></script>
+<script src="day2/meet.js?v=1212214900"></script>
+<script src="day2/ep_sua.js?v=1213210800"></script>
+<script src="day2/ep_hangyeol.js?v=1212214900"></script>
+<script src="day2/ep_siwoo.js?v=1212214900"></script>
+<script src="day2/ep_haram.js?v=1212214900"></script>
+<script src="day2/ep_jiho.js?v=1212214900"></script>
+<script src="day2/ep_hyeeun.js?v=1212214900"></script>
+<script src="day2/ep_haneul.js?v=1212214900"></script>
+<script src="day2/ep_junho.js?v=1212214900"></script>
+<script src="day2/ep_yuna.js?v=1213210800"></script>
+<script src="day2/ep_yena.js?v=1212214900"></script>
+<script src="day2/ep_haeun.js?v=1212214900"></script>
+<script src="day2/ep_youngmin.js?v=1212214900"></script>
+<script src="day2/ep_seah.js?v=1213210800"></script>
+<script src="day2/ep_jihoon.js?v=1212214900"></script>
+<script src="words_ja_ru.js?v=1212214900"></script>
+<script src="day2/mybag.js?v=1212214900"></script>
+<script src="day2/wordpics.js?v=1212214900"></script>
+<script src="day2/spots.js?v=1212214900"></script>
+<script src="day2/textfit.js?v=1212214900"></script>
+<script src="day2/preview.js?v=1212214900"></script>
+<script src="day2/lesson.js?v=1212214900"></script>
+<script src="day2/tester.js?v=1212214900"></script>
+<script src="day2/ux.js?v=1212214900"></script>
+<script src="day2/tapword.js?v=1212214900"></script>
+<script src="day2/worksheet.js?v=1212214900"></script>
+<script src="day2/review.js?v=1212214900"></script>
+<script src="day2/plane.js?v=1212214900"></script>
+<script src="day2/bubble.js?v=1212214900"></script>
+<script src="day2/ep_ending.js?v=1212214900"></script>
+<script src="day2/ending.js?v=1212214900"></script>
+<script src="day2/stats.js?v=1212214900"></script>
+<script src="day2/research.js?v=1212214900"></script>
+<script src="day2/pc.js?v=1212214900"></script>
 <script>
 // the goal shows big for a few seconds, then folds into a small pill (tap it to open it again)
 {const g=document.getElementById('goal');let t=null;const big=()=>{g.classList.remove('mini');clearTimeout(t);t=setTimeout(()=>g.classList.add('mini'),4000)};

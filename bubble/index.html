@@ -72,6 +72,8 @@ canvas{display:block;width:100%;height:100%}
 <script>
 // everything about the words comes from the game: CFG = {keys, today, past:[{k,missed}], word(k), pic(k), speak(k), tr(s), muted, done(result)}
 const P=window.parent,CFG=P.BUB_CFG;
+// (12/12) two words that can't share a round or a quiz question: look-alikes and same-sounding words (the game decides: CFG.clash)
+const clash=(a,b)=>{try{return!!(CFG.clash&&CFG.clash(a,b))}catch(e){return false}},clashAny=(k,w)=>w.some(x=>clash(x,k));
 const tr=(s,v)=>{let t=s;try{t=CFG.tr(s)}catch(e){}if(v)for(const n in v)t=t.split('{'+n+'}').join(v[n]);return t};
 const ORDER=CFG.keys.slice();
 const PALETTE=['#ffe066','#8fd0ff','#c9b0ff','#ff9ec0','#8fe3c4','#ffb27a','#7fdbe6','#b8e07a','#f7a8e0','#ffcf8f'];
@@ -82,11 +84,13 @@ const PASTSET=new Set(PASTPICK);
 // (11/08 owner) 15 friends a day teach many words, but only 4~6 came up: every round now takes its own next words from the day's list
 const POOL=[...new Set(CFG.today.concat(PASTPICK,ORDER))],SIZES=[4,4,5,5,5];let poolAt=0;
 // (11/11 owner) today's new words came up in round 1 only: now every round has today's words (taking turns when there are many), and the other places rotate through the review words
-const TW=[...new Set(CFG.today)].filter(k=>POOL.includes(k)),RW=POOL.filter(k=>!TW.includes(k));let twAt=0;
-const mk=i=>{const n=SIZES[i];if(POOL.length<=n)return POOL.slice();const w=[];
+const TW=[...new Set(CFG.today)].filter(k=>POOL.includes(k)),RW=POOL.filter(k=>!TW.includes(k));let twAt=0,twLate=[];// twLate: today's words that had to wait (they clash with a word already in that round): first in the next round
+const mk=i=>{const n=SIZES[i];if(POOL.length<=n){const w=[];for(const k of POOL)if(!clashAny(k,w))w.push(k);return w.length>=3?w:POOL.slice()}const w=[];
  const tn=RW.length?Math.min(TW.length,Math.max(1,n-2)):Math.min(TW.length,n);
- for(let j=0;j<tn;j++){const k=TW[(twAt+j)%TW.length];if(!w.includes(k))w.push(k)}twAt=(twAt+tn)%Math.max(1,TW.length);
- let guard=0;while(w.length<n&&guard++<200){const src=RW.length?RW:POOL;if(poolAt>=src.length)poolAt=0;const k=src[poolAt++];if(!w.includes(k))w.push(k)}return w};
+ {const late=twLate;twLate=[];for(const k of late){if(w.includes(k))continue;if(w.length<n&&!clashAny(k,w))w.push(k);else twLate.push(k)}}
+ for(let j=0;j<tn;j++){const k=TW[(twAt+j)%TW.length];if(w.includes(k)||twLate.includes(k))continue;if(w.length<n&&!clashAny(k,w))w.push(k);else twLate.push(k)}twAt=(twAt+tn)%Math.max(1,TW.length);
+ let guard=0;while(w.length<n&&guard++<200){const src=RW.length?RW:POOL;if(poolAt>=src.length)poolAt=0;const k=src[poolAt++];if(!w.includes(k)&&!clashAny(k,w))w.push(k)}
+ for(const k of POOL)if(w.length<3&&!w.includes(k))w.push(k);/* too few words that don't clash: fill up anyway */return w};
 POOL.forEach((k,i)=>TINT[k]=PALETTE[i%PALETTE.length]);
 const ROUNDS=[{words:mk(0),rows:4,shots:24,every:6,reserve:2,guide:'full'},
   {words:mk(1),rows:5,shots:27,every:5,reserve:3,guide:'short'},
@@ -211,7 +215,7 @@ function win2(){const last=round===ROUNDS.length-1;const bonus=left*50;score+=bo
   else show('★'.repeat(stars)+'☆'.repeat(3-stars),'⭐ '+score,'▶ '+(round+2)+'/'+ROUNDS.length,()=>{round++;startRound()},true)}
 let quizScore=0;
 function quiz(done){const ks=[...new Set(ROUNDS.flatMap(r=>r.words))];const qs=ks.slice().sort(()=>Math.random()-.5).slice(0,Math.min(5,ks.length));let i=0;quizScore=0;const o=$('ov'),box=$('quiz'),wc=$('wcard');
-  function ask(){if(i>=qs.length){box.hidden=true;wc.hidden=true;done();return}const k=qs[i];const opts=[k].concat(ks.filter(x=>x!==k).sort(()=>Math.random()-.5).slice(0,2)).sort(()=>Math.random()-.5);
+  function ask(){if(i>=qs.length){box.hidden=true;wc.hidden=true;done();return}const k=qs[i];const opts=[k].concat(ks.filter(x=>x!==k&&!clash(x,k)).sort(()=>Math.random()-.5).slice(0,2)).sort(()=>Math.random()-.5);
     $('ovh').textContent='❓ '+(i+1)+'/'+qs.length;$('ovp').textContent=tr('카드를 누르면 소리가 나요. 맞는 그림을 골라요.');
     {const wb=wc.querySelector('b'),t=word(k);wb.textContent=t;wb.style.fontSize=(t.length>8?1.5:t.length>5?1.9:2.4)+'rem'}wc.hidden=false;wc.onclick=()=>speak(k,1);let tries=0;
     box.innerHTML=opts.map(x=>`<button data-k="${x}"><img src="${CFG.pic(x)}" alt=""></button>`).join('');box.hidden=false;$('start').hidden=true;$('stop').hidden=true;o.hidden=false;speak(k);

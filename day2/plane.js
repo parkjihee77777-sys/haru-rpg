@@ -30,6 +30,7 @@ const st=document.createElement('style');st.textContent=`
 #plane .end .cs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px;padding:0 16px}
 #plane .end .cs img{width:70px;height:70px;object-fit:cover;border-radius:10px;border:3px solid #fff;box-shadow:0 2px 6px #0002;cursor:pointer}
 #plane .end button.big{font-size:22px}
+@media (max-height:480px){#plane .end{flex-direction:row;flex-wrap:wrap;align-content:center;gap:8px 14px;overflow-y:auto;padding:8px}#plane .end>img{width:84px!important}#plane .end .cs{max-width:60vw}#plane .end .cs img{width:52px;height:52px}}/* (12/12) a phone held sideways: the ▶ button was below the screen */
 #plane .start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:21;background:#0003}
 #plane .conf{position:absolute;width:10px;height:14px;z-index:15;pointer-events:none}`;
 document.head.appendChild(st);
@@ -56,7 +57,7 @@ window.planeReview=function(done){
   RV_AGAIN=[...missed].concat(RV_AGAIN.filter(k=>!missed.has(k)&&!caught.includes(k))).slice(0,8);try{rvStore()}catch(e){}done()};
  // a queue of targets: every word once, shuffled, again and again; a missed word comes back sooner
  let queue=[];const nextWord=()=>{if(!queue.length)queue=shuf(ws);let k=queue.shift();if(k===target&&queue.length){queue.push(k);k=queue.shift()}return k};
- const others=(k,n)=>{const pool=shuf(ws.filter(q=>q!==k)),ex=rvOthers(k);const out=[];for(const q of pool.concat(ex))if(out.length<n&&q!==k&&!out.includes(q)&&cardOf(q))out.push(q);return out};
+ const others=(k,n)=>{const pool=shuf(ws.filter(q=>q!==k)),ex=rvOthers(k);const out=[];for(const q of pool.concat(ex))if(out.length<n&&q!==k&&!out.includes(q)&&cardOf(q)&&!rvClash(q,k))out.push(q);return out};// (12/12) never a look-alike or a same-sounding word next to the one asked
  function spawn(){planes.forEach(p=>p.el.remove());planes=[];miss=0;lock=false;target=nextWord();const n=PL_ROUNDS[R].planes;
   shuf([target].concat(others(target,n-1))).forEach((k,i)=>{const el=document.createElement('div');el.className='pl';
    el.innerHTML=`<img class="w" src="plane/plane_${COLORS[(i+R+got)%5]}.png" alt=""><img class="c" src="${cardOf(k)}" alt="">`;box.appendChild(el);

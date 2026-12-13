@@ -108,7 +108,7 @@ function edCard(){const R=ED,m=document.getElementById('modal'),c=document.getEl
   <p class="edstat"><b>${D('본 엔딩 {n} / 7',seen.length)}</b></p><div class="edseen">${C.map((x,i)=>`<span class="${seen.includes(i+1)?(i+1===R.ed?'now':''):'no'}">${i+1}. ${tr(x[0])}</span>`).join('')}</div>
   <button class="big" id="edNew">${tr('처음부터 다시 — 다른 친구도 만나 보기')}</button><div class="minor"><button class="ghost" id="edAgain">${D('{n}일차 다시 하기',ED_DAY)}</button></div></div>`;
  m.classList.add('on');busy=true;c.classList.add('lock');setTimeout(()=>c.classList.remove('lock'),1100);
- document.getElementById('edNew').onclick=()=>{try{localStorage.removeItem('haru_save')}catch(e){}location.href=location.pathname};
+ document.getElementById('edNew').onclick=()=>{try{localStorage.removeItem('haru_save')}catch(e){}try{sessionStorage.setItem('haru_class_keep','1')}catch(e){}/* (12/12) 게임이 스스로 다시 여는 것: 반 자리를 잇는다(classroom.js) */location.href=location.pathname+location.search/* (12/12) 반 주소(?c=)가 떨어지지 않게 */};
  document.getElementById('edAgain').onclick=()=>{c.className='card';const s=(()=>{try{return JSON.parse(localStorage.getItem('haru_save')||'null')}catch(e){return null}})(),E=s&&s.end;
   const h0=DAYHEART[ED_DAY]||(E&&E.heart0);if(h0){for(const k in HEART)delete HEART[k];Object.assign(HEART,h0)}if(!DAYMEET[ED_DAY]&&E&&E.start)DAYMEET[ED_DAY]=E.start;ED=null;startDay(ED_DAY)}}
 {const _e=end2;end2=function(){if(DAY!==ED_DAY||!FLAGS.ED)return _e.apply(this,arguments);ED=FLAGS.ED;edSave();

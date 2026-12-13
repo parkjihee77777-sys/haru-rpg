@@ -145,7 +145,7 @@ function end2(){const n=DAY,next=n+1,hasNext=next===3&&Object.keys(window.D3||{}
  const m=document.getElementById('modal'),c=document.getElementById('mcard');const hs=Object.entries(HEART).map(([i,nn])=>`${nm(i)} ♥${nn}`).join(' · ')||tr('아직 없음');
  const ws=[...TODAY].filter(k=>cardOf(k));
  c.innerHTML=`<h2>${tr(n+'일차 끝!')}</h2><p>${tr('오늘 배운 낱말')}</p><div class="pick dayend">${ws.map(k=>`<button onclick="speak('${k}')"><img src="${cardOf(k)}" alt=""><span class="word" style="display:block;margin:6px 0 0">${wordOf(k)} 🔊</span></button>`).join('')}</div>${hasNext?`<button class="big" id="gonext">${tr(next+'일차 시작')}</button> `:`<p style="color:#8a7a6a">${tr(next+'일차는 준비 중이에요.')}</p>`}<button class="big" id="re2">${tr(n+'일차 다시 하기')}</button> <button class="big" id="re">${tr('처음부터 다시')}</button>`;
- m.classList.add('on');document.getElementById('re').onclick=()=>{try{localStorage.removeItem('haru_save')}catch(e){}location.href=location.pathname};
+ m.classList.add('on');document.getElementById('re').onclick=()=>{try{localStorage.removeItem('haru_save')}catch(e){}try{sessionStorage.setItem('haru_class_keep','1')}catch(e){}/* (12/12) 게임이 스스로 다시 여는 것: 반 자리를 잇는다(classroom.js) */location.href=location.pathname+location.search/* (12/12) 반 주소(?c=)가 떨어지지 않게 */};
  document.getElementById('re2').onclick=()=>{for(const k in HEART)delete HEART[k];Object.assign(HEART,DAYHEART[n]||HEART_D1||{});startDay(n)};
  if(hasNext){DAYHEART[next]={...HEART};document.getElementById('gonext').onclick=()=>startDay(next)}}
 let HEART_D1=null;
