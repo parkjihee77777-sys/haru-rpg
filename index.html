@@ -119,11 +119,11 @@ body,button{word-break:keep-all;overflow-wrap:break-word}
 <div id="fader"></div>
 <script>
 // same address, newest version: if the page this phone has kept is older than the one online, fetch the new one and reopen
-const BUILD='1215135201';
+const BUILD='1218160000';
 try{fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&sessionStorage.getItem('upd')!==m[1]){sessionStorage.setItem('upd',m[1]);fetch(location.pathname,{cache:'reload'}).then(()=>location.reload())}}).catch(()=>{})}catch(e){}
 </script>
 <script src="i18n.js?v=1212214900"></script>
-<script src="i18n_prologue_v2.js?v=1212214900"></script>
+<script src="i18n_prologue_v2.js?v=1218160000"></script>
 <script src="day2/i18n_engine.js?v=1212214900"></script>
 <script src="day2/data.js?v=1212214900"></script>
 <script src="day3/data.js?v=1212214900"></script>
@@ -552,8 +552,8 @@ function dinner(){if(DAY>=2)return dinner2();scene('dinner'+(HERO==='hero_m'?'_m
   ['me','sad','그런데 민호가 나한테까지 뭐라고 했어. 좀 무서웠어.'],['mom','sad','많이 놀랐겠다. 민호가 왜 그런 행동을 했는지는 모르지만, 친구를 겁주거나 괴롭히는 건 잘못이야. 그런 일이 또 생기면 선생님께 꼭 말씀드리자.'],
   ['me','relieved','그때 반장 수아가 나타났어. 수아가 규칙을 말하니까 민호가 바로 물러났어.'],['mom','laugh','든든한 반장이네.'],['me','smile','응. 정말 멋있었어.'],['mom','smile','그랬구나. 그런데 시우는 지금 괜찮대?'],['me','sad','……모르겠어. 아직 속상해 보였어.'],['mom','relieved','내일 학교에 가면 한번 물어보렴.'],['mom','smile','오늘 있었던 일은 잊어버리기 전에 {w}에 적어 두면 좋겠다.']]),()=>{dinnerDone=true;speak('notebook');night()})}
 const MOM={
- A:[['me','smile','시우한테 같이 주워 줄까 하고 물었어. 한참 있다가 어떻게 해야 하는지 알려 줬어.'],['mom','laugh','시우가 대답할 때까지 기다렸구나. 잘했네.'],['mom','smile','시우는 그 번데기를 아주 소중하게 생각하나 봐. 누굴 도울 때는 먼저 물어보면, 상대가 무엇을 원하는지 알 수 있지.']],
- B:[['me','angry','민호한테 네가 쳤으니까 네가 치우라고 했어.'],['mom','smile','민호가 잘못한 일을 지적한 건 맞는 행동이야.'],['mom','relieved','그런데 깨진 통이랑 번데기는 아무렇게나 치울 수 없었겠지? 시우가 무엇을 걱정하는지도 살폈으면 더 좋았을 거야.']],
+ A:[['me','smile','시우한테 같이 주워 줄까 하고 물었어. 한참 있다가 어떻게 해야 하는지 알려 줬어.'],['mom','laugh','시우가 대답할 때까지 기다렸구나. 잘했네.'],['mom','smile','시우는 그 번데기가 아주 소중한가 봐. 누굴 도와줄 때는 먼저 물어보면, 어떻게 도와줄지 알 수 있지.']],
+ B:[['me','angry','민호한테 네가 쳤으니까 네가 치우라고 했어.'],['mom','smile','민호가 잘못한 일을 지적한 건 맞는 행동이야.'],['mom','relieved','그런데 깨진 통이랑 번데기는 아무렇게나 치울 수 없었겠지? 시우가 무엇을 걱정하는지도 생각해 보면 좋을 거야.']],
  C:[['me','relieved','선생님을 불러왔어. 깨진 조각에 누가 다칠 수도 있을 것 같아서.'],['mom','laugh','좋은 생각이었네. 깨진 통에 손을 베일 수도 있었잖아.'],['mom','smile','친구를 돕는다고 모든 일을 혼자 해결할 필요는 없어. 위험하거나 어려운 일이 생기면 어른에게 도와 달라고 하는 게 좋을 때도 있단다.']],
  D:[['me','sad','번데기부터 구해 주려고 했는데, 시우가 그러면 안 된다고 하더라.'],['mom','smile','도와주고 싶었는데 시우가 말려서 당황했겠네.'],['mom','relieved','네가 생각한 방법과 시우가 원하는 방법이 달랐던 거야. 다음에는 어떻게 해 주면 좋을지 먼저 물어보면 좋겠지?']]};
 // quiz: Mom says the word, pick the right picture among three
@@ -593,23 +593,23 @@ function pickHero(){const m=document.getElementById('modal'),c=document.getEleme
 <script src="day2/engine.js?v=1212214900"></script>
 <script src="day2/ep_minho.js?v=1213210800"></script>
 <script src="day2/meet.js?v=1212214900"></script>
-<script src="day2/ep_sua.js?v=1215135201"></script>
-<script src="day2/ep_hangyeol.js?v=1215135201"></script>
-<script src="day2/ep_siwoo.js?v=1215135201"></script>
-<script src="day2/ep_haram.js?v=1215135201"></script>
-<script src="day2/ep_jiho.js?v=1215135201"></script>
-<script src="day2/ep_hyeeun.js?v=1215135201"></script>
-<script src="day2/ep_haneul.js?v=1215135201"></script>
-<script src="day2/ep_junho.js?v=1215135201"></script>
-<script src="day2/ep_yuna.js?v=1215135201"></script>
+<script src="day2/ep_sua.js?v=1218160000"></script>
+<script src="day2/ep_hangyeol.js?v=1218160000"></script>
+<script src="day2/ep_siwoo.js?v=1218160000"></script>
+<script src="day2/ep_haram.js?v=1218160000"></script>
+<script src="day2/ep_jiho.js?v=1218160000"></script>
+<script src="day2/ep_hyeeun.js?v=1218160000"></script>
+<script src="day2/ep_haneul.js?v=1218160000"></script>
+<script src="day2/ep_junho.js?v=1218160000"></script>
+<script src="day2/ep_yuna.js?v=1218160000"></script>
 <script src="day2/ep_yena.js?v=1212214900"></script>
 <script src="day2/ep_haeun.js?v=1212214900"></script>
-<script src="day2/ep_youngmin.js?v=1215135201"></script>
+<script src="day2/ep_youngmin.js?v=1218160000"></script>
 <script src="day2/ep_seah.js?v=1213210800"></script>
-<script src="day2/ep_jihoon.js?v=1215135201"></script>
+<script src="day2/ep_jihoon.js?v=1218160000"></script>
 <script src="words_ja_ru.js?v=1212214900"></script>
 <script src="day2/mybag.js?v=1212214900"></script>
-<script src="day2/wordpics.js?v=1212214900"></script>
+<script src="day2/wordpics.js?v=1218160000"></script>
 <script src="day2/spots.js?v=1212214900"></script>
 <script src="day2/textfit.js?v=1212214900"></script>
 <script src="day2/preview.js?v=1212214900"></script>

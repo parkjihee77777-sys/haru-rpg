@@ -11,7 +11,7 @@ const WORDPIC={
  hyeeun_05:{box:'milk_crate'},hyeeun_08:{box:'milk_crate'},hyeeun_07:{locker:'locker_grid'},minho_12:{box:'milk_crate'},minho_vote:{box:'ballot_box'},
  haram_09:{card:'card_greeting'},seah_08:{card:'cards_play'},siwoo_14:{card:'card_rest'},
  hangyeol_08:{umbrella:'umbrella_flower'},minho_08:{umbrella:'umbrella_broken'},
- hyeeun_02:{glove:'glove_wheel'},hyeeun_03:{glove:'glove_wheel'},hyeeun_15:{glove:'glove_wheel'},junho_09:{glove:'glove_goalie'},
+ junho_09:{glove:'glove_goalie'},
  hyeeun_01:{wheel:'wheel_chair'},hyeeun_13:{wheel:'wheel_chair'},
  yuna_07:{eraser:'eraser_cloud'},yuna_13:{bag:'bag_yuna'},
  yena_12:{water_bottle:'water_bottle_pink'},
@@ -28,7 +28,7 @@ const WORDPIC={
  junho_04:{stairs:'stairs_down'},seah_07:{stairs:'stairs_down'},sua_01:{stairs:'stairs_down'},// going DOWN the stairs: a card that looks down the steps (owner 11/07)
  hangyeol_01:{thread:'thread_floss'},hangyeol_12:{thread:'thread_floss'}};
 // (12/12) scenes whose name changed with the new pictures (siwoo_08 → siwoo_08_B …) keep the picture their story means
-{const N={siwoo_08_B:{mirror:'mirror_wall'},siwoo_n_sw14_front_blue:{card:'card_rest'},siwoo_11d:{ball:'ball_dodge'},hyeeun_03b:{glove:'glove_wheel'},hyeeun_15b:{glove:'glove_wheel'},yuna_13c:{bag:'bag_yuna'},
+{const N={siwoo_08_B:{mirror:'mirror_wall'},siwoo_n_sw14_front_blue:{card:'card_rest'},siwoo_11d:{ball:'ball_dodge'},yuna_13c:{bag:'bag_yuna'},
   junho_n_jh10_ankle_band:{water:'water_tap'},sua_11a:{glue:'glue_stick'},yuna_n_yu08_jihoon_yena:{glue:'glue_stick'},yuna_n_yu10_shout_glue:{glue:'glue_stick'},sua_01b:{stairs:'stairs_down'},hangyeol_01c:{thread:'thread_floss'},
   youngmin_n_ym11n_jihoon_tease:{colored_pencil:'colored_pencil_green'},junho_07b:{paper:'paper_crumpled'}};// the last two: the picking tray named its picture itself, but the day's word card and the review fell back to the plain one
  for(const[s,o]of Object.entries(N))WORDPIC[s]=Object.assign({},o,WORDPIC[s]||{})}
