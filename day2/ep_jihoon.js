@@ -852,7 +852,7 @@ for(const k of Object.keys(EP_WORDS_JN))CARDS_HAVE.add(k);
 // Grandma talks like the teacher: her own face (faces/grandma_*.jpg) and, as her name, the word the player learns for 할머니
 NAME.grandma='할머니';
 // the shadow photo in meeting 1 shows my own shadow: a boy and a girl version (scenes/jihoon_01f_m.jpg / _f.jpg)
-if(typeof HEROPIC!=='undefined')HEROPIC.add('jihoon_01f');
+if(typeof HEROPIC!=='undefined')HEROPIC.add('jihoon_01f');HEROPIC.add('jihoon_04e');// (12/19 owner) 4회: 지훈이가 내가 든 내 웃는 사진을 가리킴 — 남·여 그림(jihoon_04e_m/_f)
 {const _nmJn=nm;nm=function(id){if(id==='grandma')return LANGS[LANG].words.grandma||'할머니';return _nmJn(id)}}
 // ep.friend = the classmate who is the {friend} of a find (Day 9: stand next to Youngmin): tapping them answers that find; the camera glides over to them like Mom's missions
 {const _findJn=find;find=function(k,done,goal,label){const e=SCENE_EP,f=e&&e.friend;
