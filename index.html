@@ -81,6 +81,24 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .lgroup{display:flex;align-items:center;gap:10px;margin:18px 2px 0;color:#9a7a55;font-size:13px;font-weight:700;letter-spacing:.02em}
 .lgroup::after{content:'';flex:1;height:1px;background:#eadcc4}
 .lcard{border-width:2px;box-shadow:0 8px 24px rgba(40,25,10,.25)}.lcard h2{margin-bottom:2px}.lcard .sub{color:#8a7a6a;font-size:14px;margin:0}
+/* (12/12 owner) first screen: the classroom-door picture behind, chunky game buttons, the two transfer students on top */
+#modal:has(>.lcard){background:repeating-linear-gradient(180deg,transparent 0 33px,rgba(201,166,118,.2) 33px 34px) #f7eedc;padding-top:60px}
+.card.lcard{position:relative;border-width:4px;max-width:470px;margin:auto 0;padding:0 18px 16px;box-shadow:0 6px 0 var(--line)}
+.lhero{position:absolute;left:50%;top:-42px;transform:translateX(-50%);display:flex;pointer-events:none}
+.lhero img{width:78px;height:78px;border-radius:50%;border:4px solid var(--line);background:#fff;object-fit:cover;box-shadow:0 4px 0 var(--line)}
+.lhero img+img{margin-left:-14px}
+.card.lcard h2{font-size:28px;font-weight:900;letter-spacing:-.5px;margin:0 -18px;padding:46px 12px 4px;background:#4fae8e;color:#fff;border-radius:20px 20px 0 0}
+.card.lcard .sub{font-size:14.5px;margin:0 -18px;padding:0 12px 14px;background:#4fae8e;color:#eafff6}
+.lcard .lgroup{display:inline-flex;margin:16px 0 0;padding:4px 14px;border-radius:99px;background:#f6ead2;color:#8a6a45;font-size:12.5px}
+.lcard .lgroup::after{display:none}
+.lcard .langs{margin-top:8px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lcard .langs button{min-height:0;height:58px;border:3px solid var(--line);border-radius:16px;box-shadow:0 4px 0 var(--line);padding:6px 4px}
+.lcard .langs button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.lcard .langs button.on{border-color:var(--mint);box-shadow:0 4px 0 #3f9a7c;background:#eafff6}
+.lcard .langs b{font-size:15.5px;font-weight:800;line-height:1.2;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:520px){.lcard .langs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lcard .rnote{color:#a08c74}
+body:has(#modal>.lcard) #mute{z-index:36}/* (12/19) 새 첫 화면 바탕이 불투명해서 🎵 버튼이 가려지지 않게 */
 @media (max-height:520px){#talk{min-height:0;padding:8px 12px;bottom:6px;border-width:3px;box-shadow:0 3px 0 var(--line);gap:10px}#face{width:54px;height:54px;border-radius:12px;border-width:2px}#line{font-size:16px;line-height:1.4}#who{font-size:13px;margin-bottom:1px}#next{bottom:4px;font-size:15px}#choices button{padding:7px 12px;font-size:14px}#choices{gap:6px;margin-top:6px}}
 /* break lines between words, never inside a Korean word; short lines (goal, titles, bubbles) balanced */
 body,button{word-break:keep-all;overflow-wrap:break-word}
@@ -119,7 +137,7 @@ body,button{word-break:keep-all;overflow-wrap:break-word}
 <div id="fader"></div>
 <script>
 // same address, newest version: if the page this phone has kept is older than the one online, fetch the new one and reopen
-const BUILD='1218160000';
+const BUILD='1219120000';
 try{fetch(location.pathname,{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/const BUILD='(\d+)'/);if(m&&m[1]!==BUILD&&sessionStorage.getItem('upd')!==m[1]){sessionStorage.setItem('upd',m[1]);fetch(location.pathname,{cache:'reload'}).then(()=>location.reload())}}).catch(()=>{})}catch(e){}
 </script>
 <script src="i18n.js?v=1212214900"></script>
@@ -578,7 +596,7 @@ function start(){const m=document.getElementById('modal'),c=document.getElementB
  const HOMEFLAG={en:'url(flags/ph.svg) center/cover'};
  const btn=(md,i)=>{const learnKo=md.learn==='ko',l=LANGS[learnKo?md.ui:md.learn],H=!learnKo&&typeof HERO_HOME!=='undefined'&&HERO_HOME[md.learn];return `<button data-i="${i}" class="${md.ui+'-'+md.learn===last?'on':''}"><b>${learnKo?l.learnKo:l.name}</b></button>`};/* (11/14 owner) no flags, just the language name */
  c.classList.add('lcard');
- c.innerHTML=`<h2>전학생 반장되기</h2><p class="sub">어떤 말을 쓰는 전학생이 되어 볼까요?</p>${MODES.some(md=>md.ui!=='ko')?`<div class="lgroup">Learn Korean · 한국어 배우기</div><div class="langs">${MODES.map((md,i)=>md.ui!=='ko'?btn(md,i):'').join('')}</div>`:''}<div class="lgroup">그 친구가 되어 그 친구의 말 배우기</div><div class="langs">${MODES.map((md,i)=>md.ui==='ko'?btn(md,i):'').join('')}</div>`;
+ c.innerHTML=`<div class="lhero"><img src="faces/hero_f_smile.jpg" alt=""><img src="faces/hero_m_smile.jpg" alt=""></div><h2>전학생 반장되기</h2><p class="sub">어떤 말을 쓰는 전학생이 되어 볼까요?</p>${MODES.some(md=>md.ui!=='ko')?`<div class="lgroup">Learn Korean · 한국어 배우기</div><div class="langs">${MODES.map((md,i)=>md.ui!=='ko'?btn(md,i):'').join('')}</div>`:''}<div class="lgroup">그 친구가 되어 그 친구의 말 배우기</div><div class="langs">${MODES.map((md,i)=>md.ui==='ko'?btn(md,i):'').join('')}</div>`;
  m.classList.add('on');
  // (12/12 owner) opened from another window (animal picker, continue card): a x button goes back there
  if(window.LANG_BACK){const f=window.LANG_BACK;window.LANG_BACK=null;c.style.position='relative';const x=document.createElement('button');x.setAttribute('aria-label','닫기');x.textContent='×';x.style.cssText='position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:2px solid #3d3a33;background:#fff;color:#3d3a33;font-size:24px;line-height:1;padding:0;cursor:pointer';c.appendChild(x);x.onclick=()=>{c.classList.remove('lcard');f()}}
@@ -606,7 +624,7 @@ function pickHero(){const m=document.getElementById('modal'),c=document.getEleme
 <script src="day2/ep_haeun.js?v=1212214900"></script>
 <script src="day2/ep_youngmin.js?v=1218160000"></script>
 <script src="day2/ep_seah.js?v=1213210800"></script>
-<script src="day2/ep_jihoon.js?v=1218160000"></script>
+<script src="day2/ep_jihoon.js?v=1219120000"></script>
 <script src="words_ja_ru.js?v=1212214900"></script>
 <script src="day2/mybag.js?v=1212214900"></script>
 <script src="day2/wordpics.js?v=1218160000"></script>
