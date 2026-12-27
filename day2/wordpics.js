@@ -30,7 +30,7 @@ const WORDPIC={
 // (12/12) scenes whose name changed with the new pictures (siwoo_08 → siwoo_08_B …) keep the picture their story means
 {const N={siwoo_08_B:{mirror:'mirror_wall'},siwoo_n_sw14_front_blue:{card:'card_rest'},siwoo_11d:{ball:'ball_dodge'},yuna_13c:{bag:'bag_yuna'},
   junho_n_jh10_ankle_band:{water:'water_tap'},sua_11a:{glue:'glue_stick'},yuna_n_yu08_jihoon_yena:{glue:'glue_stick'},yuna_n_yu10_shout_glue:{glue:'glue_stick'},sua_01b:{stairs:'stairs_down'},hangyeol_01c:{thread:'thread_floss'},
-  youngmin_n_ym11n_jihoon_tease:{colored_pencil:'colored_pencil_green'},junho_07b:{paper:'paper_crumpled'}};// the last two: the picking tray named its picture itself, but the day's word card and the review fell back to the plain one
+  minho_n_mh03_brown_bag:{cat:'cat_yellow'},minho_n_mh07f_shorts:{ball:'ball_dodge'},minho_08b:{umbrella:'umbrella_broken'},minho_n_mh09_crumple:{paper:'paper_crumpled'},seah_n_sa07_line_backs:{stairs:'stairs_down'},youngmin_n_ym11n_jihoon_tease:{colored_pencil:'colored_pencil_green'},junho_07b:{paper:'paper_crumpled'}};// the last two: the picking tray named its picture itself, but the day's word card and the review fell back to the plain one
  for(const[s,o]of Object.entries(N))WORDPIC[s]=Object.assign({},o,WORDPIC[s]||{})}
 // which of those pictures are really there (a list, not a network probe: a missing file would show as a page error).
 // When a new picture from list F is added, put its name here (items = cut-out .png, cards = card .jpg).

@@ -1,8 +1,17 @@
 // 12/09 수업 짜기 「이 편 해 보기」: ?ep=minho:3 = 민호와 3번째 만남(3번째 만남 날 = Day 4)만 바로 해 보기.
 // 언어·주인공은 평소처럼 고르고, 고르면 그 만남으로 바로 간다. 이 기기의 저장(haru_save…)은 읽지도 쓰지도 않는다.
 // tester.js 보다 먼저 읽는다: 그 동안만 시험 모드(시간표·하루 2명 제한 없음)로 돈다. 반(classroom) 모드는 끈다.
-const PREVIEW=(()=>{try{const m=(new URLSearchParams(location.search).get('ep')||'').match(/^([a-z]+):(\d{1,2})$/);return m?{id:m[1],k:+m[2]}:null}catch(e){return null}})();
-if(PREVIEW){
+const PREVIEW=(()=>{try{const m=(new URLSearchParams(location.search).get('ep')||'').match(/^([a-z]+):(\d{1,2})$/);if(m)return{id:m[1],k:+m[2]};return new URLSearchParams(location.search).get('try')==='1'?{try:1}:null}catch(e){return null}})();
+// (12/21 owner) ?try=1 = 선생님 화면 「학생 화면 미리 보기」: 첫날부터 학생이 하는 그대로 해 본다. 이 기기의 진짜 저장은 건드리지 않고(미리 보기 저장 칸 haru_try_… 을 따로 쓴다),
+// 반(classroom)·연구 기록(research)은 PREVIEW 가 있으면 꺼진다. 시험 모드는 켜지 않는다(학생이 지나는 길 그대로).
+if(PREVIEW&&PREVIEW.try){
+ const S=Storage.prototype,gi=S.getItem,si=S.setItem,ri=S.removeItem,map=k=>/^haru_save/.test(k)?'haru_try_'+k.slice(5):k;
+ S.getItem=function(k){if(this===localStorage&&k==='haru_test')return null;if(this===sessionStorage&&/^haru_class/.test(k))return null;return gi.call(this,this===localStorage?map(k):k)};
+ S.setItem=function(k,v){if(this===localStorage&&k==='haru_test')return;if(this===sessionStorage&&/^haru_class/.test(k))return;return si.call(this,this===localStorage?map(k):k,v)};
+ S.removeItem=function(k){return ri.call(this,this===localStorage?map(k):k)};
+ document.addEventListener('DOMContentLoaded',()=>{const b=document.createElement('div');b.textContent='미리 보기 · 기록 안 남음';b.id='pvBadge';b.style.cssText='position:fixed;left:12px;top:'+(innerHeight<=500&&innerWidth>innerHeight?47:60)+'px;z-index:9999;font:700 11px/1 system-ui,sans-serif;color:#fff;background:rgba(60,50,40,.72);border-radius:999px;padding:5px 9px;pointer-events:none';document.body.appendChild(b)});
+}
+if(PREVIEW&&!PREVIEW.try){
  const S=Storage.prototype,gi=S.getItem,si=S.setItem;
  S.getItem=function(k){if(this===localStorage&&/^haru_save/.test(k))return null;if(this===localStorage&&k==='haru_test')return '1';if(this===sessionStorage&&/^haru_class/.test(k))return null;return gi.apply(this,arguments)};
  S.setItem=function(k){if(this===localStorage&&(/^haru_save/.test(k)||k==='haru_test'))return;if(this===sessionStorage&&/^haru_class/.test(k))return;return si.apply(this,arguments)};

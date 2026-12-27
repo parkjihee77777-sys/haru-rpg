@@ -79,7 +79,7 @@ let DAY=1,PICKS=[],D2CHOICE={};
 function setDay(n){DAY=n;const N=NATIVE_BY[n]||{},Z=ZOOMS_BY[n]||{};for(const k in NATIVE)delete NATIVE[k];Object.assign(NATIVE,N);for(const k in ZOOMS)delete ZOOMS[k];Object.assign(ZOOMS,Z);
  D2PLACE=PLACE_BY[n]||PLACE_BY[2];for(const m of ['class','hall','field','cafe'])MAPS[m].img2=(MAP_DONE[n]||[]).includes(m)?`maps/${m}${n}.jpg`:undefined;
  if(MAPS.cafe.img2)MAPS.cafe.img2='maps/cafe2_lunch.jpg';// lunchtime: children from other classes eat at the tables
- MAPS.home_am.img2='maps/home_am2.jpg';MAPS.home_pm.img2='maps/home_pm2.jpg';ZOOMS.home_am=[];/* (11/11 owner) table things are drawn big enough now: each is tapped directly, no 🔍 tray */ZOOMS.home_pm=[[870,470,1040,545]]}
+ MAPS.home_am.img2='maps/home3_am.jpg';MAPS.home_pm.img2='maps/home3_pm.jpg';ZOOMS.home_am=[];/* (11/11 owner) table things are drawn big enough now: each is tapped directly, no 🔍 tray */ZOOMS.home_pm=[]/* (12/21) home3 pictures: evening things are as big as the morning ones */}
 const MAP_DONE={2:['class','hall','field','cafe']};
 function saveDay(){try{localStorage.setItem('haru_save',JSON.stringify({day:DAY,hero:HERO,heart:HEART,found:[...FOUND],mode:UI+'-'+LANG}))}catch(e){}}
 function loadSave(){try{return JSON.parse(localStorage.getItem('haru_save')||'null')}catch(e){return null}}
@@ -108,10 +108,10 @@ function startDay(n){const m=document.getElementById('modal');m.classList.remove
   find(M.k,()=>{TODAY.add(M.k);say(M.after,()=>{stage='d2_leave';setGoal('현관으로 나가 학교 가기','door')})},'「{x}」 찾기'))})}
 function startDay2(){startDay(2)}
 // home from Day 2 on: the same things always lie in the same places (drawn into maps/home_am2.jpg, home_pm2.jpg); each day asks for a different one
-const HOME_NATIVE={home_am:[['handkerchief',770,550,28],['apron',1140,560,55],['apple',831,392,26],['tissue',564,300,24],['bread',807,464,32],['cup',1055,462,28],['milk',981,448,34],['umbrella',180,400,40],['notebook',1115,700,24],['bag',1085,745,45],
+const HOME_NATIVE={home_am:[['handkerchief',402,303,18],['apron',1406,669,50],['apple',1119,481,26],['tissue',425,334,20],['bread',1097,549,32],['cup',1188,535,26],['milk',1259,528,34],['umbrella',178,387,40],['notebook',916,702,22],['bag',940,752,45],
   // (11/11 owner) every morning errand is drawn into home_am2 now (no item laid on top any more)
-  ['water_bottle',1048,178,30],['pcase',273,328,24],['banana',1090,221,24],['bowl',976,530,24],['spoon',1015,550,18],['sock',272,546,24]],
- home_pm:[['handkerchief',775,555,28],['apron',1075,425,40],['cup',1060,495,24],['milk',1017,462,28],['apple',957,508,16],['bread',985,522,24],['umbrella',180,400,40],['notebook',1130,640,24],['bag',1120,725,45]]};
+  ['water_bottle',1048,178,30],['pcase',274,326,24],['banana',1090,219,24],['bowl',1254,619,26],['spoon',1294,637,18],['sock',274,541,24],['doll',363,274,24],['blanket',533,721,50],['picture',395,40,35]],
+ home_pm:[['handkerchief',402,303,18],['apron',1406,669,50],['cup',1188,535,26],['milk',1259,528,34],['apple',1119,481,26],['bread',1097,549,32],['umbrella',178,387,40],['notebook',916,702,22],['bag',940,752,45],['doll',363,274,24],['blanket',533,721,50],['picture',395,40,35]]};
 function placeD2Item(){if(!(DAY>=2&&(MAP==='home_am'||MAP==='home_pm')))return;OBJ[MAP]=KITCHEN_OBJ.concat(HOME_NATIVE[MAP])}
 // ---- school ----
 function d2Class(){stage='d2_class';load('hall');say([['nar','',DAY>=3?'셋째 날. 학교에 왔다.':'둘째 날. 학교에 왔다.'],['think','smile','(오늘은 누구한테 말 걸어 볼까? 두 명쯤…)']],pickPlace)}

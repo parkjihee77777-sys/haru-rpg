@@ -152,7 +152,7 @@ arrow.onclick=e=>{e.stopPropagation();if(!arrowAt)return;const s=cam.s,W=innerWi
 // tapping the map while the talk panel is open goes to the next line (it did nothing; on a phone held sideways the panel is small)
 {const _ot=onTap;onTap=function(e){if(talkOn&&!sayEl&&!chEl.classList.contains('on')&&!touring){advance();return}
  // during a find, a tap right on the looked-for thing is that thing even with a kid sitting at it (a desk to knock on did nothing)
- if(FIND&&!busy&&me){const x=(e.clientX+cam.x)/cam.s,y=(e.clientY+cam.y)/cam.s;const o=(OBJ[MAP]||[]).find(o=>o[0]===FIND&&Math.hypot(x-o[1],y-o[2])<o[3]);
+ if(FIND&&!busy&&me){const x=(e.clientX+cam.x)/cam.s,y=(e.clientY+cam.y)/cam.s;const o=(OBJ[MAP]||[]).find(o=>o[0]===FIND&&Math.hypot(x-o[1],y-o[2])<Math.max(o[3],24/cam.s));/* (12/21) the looked-for thing takes a tap at least a child's fingertip wide (48 px on screen): the handkerchief and tissue were about 32 px on a phone */
   if(o){closeBubble();tapThing(o[0],o[1],o[2]+o[3]*.35);walkNear(o[1],o[2]+o[3]*.5);return}}
  return _ot(e)}}
 // where to go: how many friends are there to meet; places with nobody are pale
@@ -198,7 +198,7 @@ tour=function(){touring=true;busy=true;const s=cam.s,W=innerWidth,H=innerHeight,
 // pictures: the first day's people first, the other friends a little later (it fetched about 15 MB at once)
 const preloadNow=function(){const ex=['smile','laugh','surprised','sad','angry','relieved'];const L=[];
  const first=['hero_f','hero_m','mom','siwoo','minho','sua','yuna','junho','haeun','jihoon','yena','hyeeun'];
- L.push('maps/home_am.jpg','maps/class.jpg','maps/home_pm.jpg','items/notebook.png','cards/pcase.jpg','scenes/jar.jpg','scenes/sua2.jpg','scenes/threat_f.jpg','scenes/threat_m.jpg','scenes/intro_f.jpg','scenes/intro_m.jpg','pang/sit.png','pang/happy.png','scenes/dinner.jpg','scenes/night.jpg','scenes/dinner_m.jpg','scenes/night_m.jpg','cards/notebook.jpg','cards/bag.jpg','cards/pencil.jpg');
+ L.push('maps/home3_am1.jpg','maps/class.jpg','maps/home3_pm1.jpg','items/notebook.png','cards/pcase.jpg','scenes/jar.jpg','scenes/sua2.jpg','scenes/threat_f.jpg','scenes/threat_m.jpg','scenes/intro_f.jpg','scenes/intro_m.jpg','pang/sit.png','pang/happy.png','scenes/dinner.jpg','scenes/night.jpg','scenes/dinner_m.jpg','scenes/night_m.jpg','cards/notebook.jpg','cards/bag.jpg','cards/pencil.jpg');
  first.forEach(i=>{L.push(`walk/${i}.png`);ex.forEach(e=>L.push(`faces/${i}_${e}.jpg`))});const get=s=>{const im=new Image();im.src=s;PRE.push(im)};L.forEach(get);
  // (11/12) the other friends' pictures (about 3 MB) wait until Day 2 starts (or 3 minutes): most robots and quick leavers never need them
  let rest=false;const loadRest=()=>{if(rest)return;rest=true;for(const i of D2IDS)if(!first.includes(i)){get(`walk/${i}.png`);ex.forEach(e=>get(`faces/${i}_${e}.jpg`))}};window.preloadRest=loadRest;setTimeout(loadRest,180000)};
@@ -336,9 +336,9 @@ NAME.hajun='하준';SZ.hajun=[0.968,0.988,0.8];
    if(r.left>4&&r.right<innerWidth-4&&r.top>4&&r.bottom<innerHeight-4&&!hit(r)){m.style.visibility='';return}}
   m.style.left=x0+'px';m.style.top=y0+'px'})}catch(e){}}}
 // (11/11 owner) on a phone the morning table's things are too small and close together: tapping the table opens them (and the table) as big choices
-{const PHONE=()=>innerWidth<700,TBL=[740,350,1100,600];
+{const PHONE=()=>innerWidth<700,TBL=[940,430,1460,720];
  const _za=zoomAt;zoomAt=function(x,y){if(PHONE()&&MAP==='home_am'&&DAY>=2&&x>=TBL[0]&&x<=TBL[2]&&y>=TBL[1]&&y<=TBL[3])return TBL;return _za(x,y)};
- const _oz=openZoom;openZoom=function(z){if(z!==TBL)return _oz(z);const L=OBJ[MAP]||[],t=['table',911,505,60];L.push(t);try{return _oz(z)}finally{const i=L.indexOf(t);if(i>=0)L.splice(i,1)}}}
+ const _oz=openZoom;openZoom=function(z){if(z!==TBL)return _oz(z);const L=OBJ[MAP]||[],t=['table',1348,585,60];L.push(t);try{return _oz(z)}finally{const i=L.indexOf(t);if(i>=0)L.splice(i,1)}}}
 // ===== (12/12) small notes never sit on the goal bar or the talk panel =====
 // the 「화면을 끌어서…」 hint moves up above whichever of them lies under it (the goal bar moved to the bottom of a phone screen, a tall talk panel);
 // the ♥ toast moves below a goal bar that is tall enough to reach it. Both go back to their own place as soon as it is free.

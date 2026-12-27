@@ -8,6 +8,9 @@ const LESSON=(()=>{try{if(new URLSearchParams(location.search).get('ep'))return 
  if(o&&new URLSearchParams(location.search).get('c')&&!sessionStorage.getItem('haru_class_mode')&&!sessionStorage.getItem('haru_class_keep')){sessionStorage.removeItem('haru_lesson');sessionStorage.setItem('haru_lesson_held',JSON.stringify(o));return null}
  return o&&Array.isArray(o.items)&&o.items.length?o:null}catch(e){return null}})();
 window.LESSON=LESSON;
+// 12/25 수업 방식(수업 짜기에서 고름, 오늘 차시 값의 o 로 온다): n = 언어학습 없는 판(낱말 찾기·배우는 말로 바뀌는 낱말·복습 놀이 없음), l = 있는 판, lb = 있는 판 + 끝에 「팡팡이랑 방울 톡톡」 한 번.
+// 어느 판이든 만남이 끝날 때마다 집에서 팡팡이가 그 만남 이야기를 들어 준다(저녁 장면). 밤 장면·하루 끝 카드는 없다.
+const LS_OPT=LESSON&&LESSON.items[0]&&LESSON.items[0].o||'l',LS_NOLANG=LS_OPT==='n',LS_BUB=LS_OPT==='lb';
 if(LESSON){
  const S=Storage.prototype,gi=S.getItem,si=S.setItem,ri=S.removeItem;
  const mine=(st,k)=>st===localStorage&&(/^haru_save/.test(k)||k==='haru_test');
@@ -25,6 +28,17 @@ if(LESSON){
  document.addEventListener('DOMContentLoaded',()=>{
   const clean=()=>{for(const el of [...document.body.children])if(el.textContent==='TEST'||el.textContent==='오늘은 여기까지')el.remove()};
   clean();
+  // 두 번 한다: 바로 다음(낱말 표를 채우는 index.html 의 DOMContentLoaded 뒤)과 창의 load 때(find 를 그때 덧씌우는 ep_hangyeol.js 뒤). 그래야 맨 바깥이 된다
+  const noLang=()=>{
+   // 낱말 찾기는 건너뛴다(앞뒤 대사는 그대로 이어진다). 대사 속 낱말은 화면 언어 그대로: 배운 낱말(FOUND)·이 장면의 낱말(teach) 표를 비운다
+   FOUND.has=()=>false;
+   try{for(const L of Object.values(window.EP||{}))for(const e of(Array.isArray(L)?L:[L]))if(e)markTeach(e,[]);for(const src of[window.D2,window.D3])for(const d of Object.values(src||{}))markTeach(d,[])}catch(e){}
+   try{for(const k in REVIEW)delete REVIEW[k]}catch(e){}// 3일째 저녁의 공책 보여 주기(낱말 복습)도 뺀다
+   find=function(k,done){setTimeout(()=>{done&&done()},0)};
+  };
+  if(LS_NOLANG){setTimeout(noLang,0);addEventListener('load',()=>setTimeout(noLang,0))}
+  // 저녁 마무리 말: 만남 하나만 하고 왔으므로 「친구가 둘이나」 대신 다른 날의 마무리 말을 쓴다
+  {const _sc=scene;scene=function(img,lines,done,keep){return _sc.call(this,img,(lines||[]).map(l=>Array.isArray(l)&&l[2]==='하루 만에 친구가 둘이나 생겼네. 엄마는 그게 제일 좋다.'?[l[0],l[1],'친구 이야기가 점점 많아지네. 엄마도 듣는 게 즐거워.']:l),done,keep)}}
   const card=(html,btns)=>{const m=document.getElementById('modal'),c=document.getElementById('mcard');c.innerHTML=html+`<p style="margin-top:14px">${btns}</p>`;m.classList.add('on');return c};
   const name=x=>{try{return tr(NAME[x.cid]||x.cid)}catch(e){return x.cid}};
   const jump=i=>{
@@ -37,7 +51,7 @@ if(LESSON){
    if(typeof MORNING_BY!=='undefined')for(let d=4;d<day;d++)if(MORNING_BY[d])FOUND.add(MORNING_BY[d]);
    if(typeof DAYMEET!=='undefined')delete DAYMEET[day];
    for(const f in EPIDX)delete EPIDX[f];for(const f in TODAYEP)delete TODAYEP[f];for(const f of D2IDS)if(EP[f])EPIDX[f]=MEET[f]||0;
-   setDay(day);PICKS=[];D2CHOICE={};TALKED.clear();TODAY.clear();CHOICE=null;
+   setDay(day);PICKS=[];D2CHOICE={};TALKED.clear();TODAY.clear();CHOICE=null;dinnerDone=false;try{sceneEl.classList.remove('on')}catch(e){}
    stage='d2_class';bgm('day');
    fade(()=>{load(e.place||'class');setTimeout(()=>d2Talk(id),500)})};
   const done=()=>{busy=true;setGoal('');
@@ -48,10 +62,14 @@ if(LESSON){
    document.getElementById('cont')?.remove();
    if(LESSON.hero){HERO=LESSON.hero;try{chime()}catch(e){}jump(LESSON.i||0);return r}
    document.querySelectorAll('#mcard .pick button').forEach(b=>b.onclick=()=>{HERO=b.dataset.h;LESSON.hero=HERO;put();try{chime()}catch(e){}jump(LESSON.i||0)});return r};
-  // 만남이 끝나면(수업·방과 후로 넘어가려 할 때) 다음 만남 또는 끝
-  const _ls=lessons;lessons=function(){busy=true;setGoal('');
+  // 만남이 끝나면(수업·방과 후로 넘어가려 할 때) 집으로: 팡팡이가 이 만남 이야기를 들어 준다
+  // (12/25 owner) 팡팡이 저녁은 두 판 모두 붙는다(「언어학습 없는 판에도 팡팡이는 있어야지」). 없는 것은 낱말 놀이 「팡팡이랑 방울 톡톡」
+  lessons=function(){busy=true;setGoal('');stage='d2_after';fade(d2Home)};
+  // 저녁이 끝나면(밤 장면으로 넘어가려 할 때) 다음 만남, 마지막이면 (lb: 방울 톡톡 한 번 →) 끝
+  night2=function(){busy=true;setGoal('');
    const n=(LESSON.i||0)+1;
-   if(n>=LESSON.items.length){LESSON.i=0;put();return done()}
+   if(n>=LESSON.items.length){LESSON.i=0;put();const fin=()=>{try{sceneEl.classList.remove('on')}catch(e){}done()};
+    if(LS_BUB&&typeof wordReview==='function'){try{wordReview(fin)}catch(e){fin()}}else fin();return}
    LESSON.i=n;put();
    card(`<h2>${t(W.next)} (${n+1}/${LESSON.items.length})</h2><p>${name(LESSON.items[n])}</p>`,`<button class="big" id="lsNext">${t(W.next)} ▶</button>`);
    document.getElementById('lsNext').onclick=()=>jump(n)};
